@@ -101,7 +101,7 @@ const App: React.FC = () => {
           </div>
           <AnimatedSection direction="right" className="flex-1 lg:pr-[80px]">
             <motion.img
-              src="https://sasikumardev.vercel.app/assets/images/sasiii.jfif"
+              src="https://res.cloudinary.com/diwu3avy6/image/upload/sasikumar_vev5fb?_a=DATAdtAAZAA0"
               alt="Profile"
               className="rounded-full w-60 h-60 lg:w-[400px] lg:h-[400px] object-cover  mx-auto shadow-lg"
               animate={{
