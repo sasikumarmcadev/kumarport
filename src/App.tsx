@@ -10,7 +10,7 @@ import Education from './components/Education';
 import SkillCard from './components/SkillCard';
 import AnimatedSection from './components/AnimatedSection';
 import ScrollToTop from './components/ScrollToTop';
-
+import project1 from "./assets/Project 1.png";
 const App: React.FC = () => {
   const [darkMode, setDarkMode] = useState(false);
   const [selectedProject, setSelectedProject] = useState<any>(null);
@@ -25,24 +25,24 @@ const App: React.FC = () => {
 
   const projects = [
     {
-      title: "E-Commerce Platform",
-      description: "A full-featured online store built with React and Node.js",
-      image: "https://images.unsplash.com/photo-1557821552-17105176677c?w=800&auto=format&fit=crop&q=60",
-      demoLink: "https://example.com/demo1",
+      title: "Sona Lacehouse ",
+      description: "Sona lacehouse online store built with React ",
+      image: "https://pic.surf/lc5",
+      demoLink: "https://sonalacehouse-sivakasi.vercel.app/",
       githubLink: "https://github.com/yourusername/project1"
     },
     {
-      title: "Task Management App",
-      description: "A productivity tool with drag-and-drop interface",
-      image: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=800&auto=format&fit=crop&q=60",
-      demoLink: "https://example.com/demo2",
+      title: "Vinayaga Crakers",
+      description: "Vinayaga Crackers online shop front-end design built with reactjs",
+      image: "https://pic.surf/q5a",
+      demoLink: "https://vinayagacrackers.vercel.app/",
       githubLink: "https://github.com/yourusername/project2"
     },
     {
-      title: "Weather Dashboard",
-      description: "Real-time weather information with interactive maps",
-      image: "https://images.unsplash.com/photo-1601134467661-3d775b999c8b?w=800&auto=format&fit=crop&q=60",
-      demoLink: "https://example.com/demo3",
+      title: "Walmart clone App",
+      description: "Walmart clone app front-end design with reactjs",
+      image: "https://pic.surf/xnk",
+      demoLink: "https://walmart-clone-responsive.vercel.app/",
       githubLink: "https://github.com/yourusername/project3"
     },
     {
@@ -180,7 +180,7 @@ const App: React.FC = () => {
                 ✕
               </button>
             </div>
-            <img src={selectedProject.image} alt={selectedProject.title} className="w-full h-64 object-cover rounded-lg mb-4" />
+            <img src={project1} alt={selectedProject.title} className="w-full h-64 object-cover rounded-lg mb-4" />
             <p className="text-gray-600 dark:text-gray-300 mb-4">{selectedProject.description}</p>
             <div className="flex gap-4">
               <a
