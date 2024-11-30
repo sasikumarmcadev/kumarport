@@ -43,14 +43,7 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
           >
             <ExternalLink className="w-4 h-4" /> View Demo
           </a>
-          <a
-            href={project.githubLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-white rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600"
-          >
-            <Github className="w-4 h-4" /> Source Code
-          </a>
+          
         </div>
       </div>
     </div>
