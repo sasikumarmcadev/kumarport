@@ -90,7 +90,10 @@ const ProjectsContainer: React.FC<ProjectsContainerProps> = ({ projects, onProje
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: index * 0.1 }}
           >
-            <ProjectCard project={project} onView={() => onProjectSelect(project)} />
+            <ProjectCard 
+              project={project} 
+              onView={() => onProjectSelect(project)} 
+            />
           </motion.div>
         ))}
       </div>

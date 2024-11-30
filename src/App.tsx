@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Sun, Moon, Github, Linkedin, Mail, ExternalLink } from 'lucide-react';
+import { Github, Linkedin, Mail } from 'lucide-react';
 import TypedEffect from './components/TypedEffect';
 import ProjectsContainer from './components/ProjectsContainer';
 import ContactForm from './components/ContactForm';
@@ -10,10 +10,11 @@ import Education from './components/Education';
 import SkillCard from './components/SkillCard';
 import AnimatedSection from './components/AnimatedSection';
 import ScrollToTop from './components/ScrollToTop';
-import project1 from "./assets/Project 1.png";
+import ProjectModal from './components/ProjectModal';
+
 const App: React.FC = () => {
   const [darkMode, setDarkMode] = useState(false);
-  const [selectedProject, setSelectedProject] = useState<any>(null);
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   useEffect(() => {
     if (darkMode) {
@@ -25,8 +26,8 @@ const App: React.FC = () => {
 
   const projects = [
     {
-      title: "Sona Lacehouse ",
-      description: "Sona lacehouse online store built with React ",
+      title: "Sona Lacehouse",
+      description: "Sona lacehouse online store built with React",
       image: "https://pic.surf/lc5",
       demoLink: "https://sonalacehouse-sivakasi.vercel.app/",
       githubLink: "https://github.com/yourusername/project1"
@@ -62,14 +63,8 @@ const App: React.FC = () => {
   ];
 
   const skills = [
-    'HTML5',
-    'CSS3',
-    'JavaScript',
-    'React.js',
-    'Linux',
-    'Bootstrap',
-    'Tailwind CSS',
-    'Git'
+    'HTML5', 'CSS3', 'JavaScript', 'React.js', 
+    'Linux', 'Bootstrap', 'Tailwind CSS', 'Git'
   ];
 
   return (
@@ -149,7 +144,10 @@ const App: React.FC = () => {
         <div className="container mx-auto px-6">
           <AnimatedSection direction="up">
             <h2 className="text-3xl font-bold text-center text-gray-800 dark:text-white mb-12">Projects</h2>
-            <ProjectsContainer projects={projects} onProjectSelect={setSelectedProject} />
+            <ProjectsContainer 
+              projects={projects} 
+              onProjectSelect={setSelectedProject} 
+            />
           </AnimatedSection>
         </div>
       </section>
@@ -169,39 +167,10 @@ const App: React.FC = () => {
 
       {/* Project Modal */}
       {selectedProject && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white dark:bg-gray-800 rounded-lg max-w-2xl w-full p-6">
-            <div className="flex justify-between items-start mb-4">
-              <h3 className="text-2xl font-bold text-gray-800 dark:text-white">{selectedProject.title}</h3>
-              <button
-                onClick={() => setSelectedProject(null)}
-                className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
-              >
-                ✕
-              </button>
-            </div>
-            <img src={project1} alt={selectedProject.title} className="w-full h-64 object-cover rounded-lg mb-4" />
-            <p className="text-gray-600 dark:text-gray-300 mb-4">{selectedProject.description}</p>
-            <div className="flex gap-4">
-              <a
-                href={selectedProject.demoLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
-              >
-                <ExternalLink className="w-4 h-4" /> View Demo
-              </a>
-              <a
-                href={selectedProject.githubLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-white rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600"
-              >
-                <Github className="w-4 h-4" /> Source Code
-              </a>
-            </div>
-          </div>
-        </div>
+        <ProjectModal 
+          project={selectedProject} 
+          onClose={() => setSelectedProject(null)} 
+        />
       )}
     </div>
   );
