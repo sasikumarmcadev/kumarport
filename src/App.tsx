@@ -84,7 +84,7 @@ const App: React.FC = () => {
                 <a href="https://github.com/Sasikumar072004" target="_blank" className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400">
                   <Github className="w-6 h-6" />
                 </a>
-                <a href="https://www.linkedin.com/in/sasi-kumar-82913830b/" target="_blank" className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400">
+                <a href="https://www.linkedin.com/in/sasikumarmca/" target="_blank" className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400">
                   <Linkedin className="w-6 h-6" />
                 </a>
                 <a href="mailto:sasi93602075@gmail.com" target="_blank" className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400">
