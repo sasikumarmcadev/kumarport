@@ -17,7 +17,7 @@ import Navbar from './components/Navbar';
 import Homebar from './components/Home';
 import TimelineDemo from './components/About';
 import AboutMe from './Aboutme';
-
+  
 
 // Components and Interfaces
 interface Project {

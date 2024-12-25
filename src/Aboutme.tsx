@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-
+import DecayCard from './components/DecayCard';
 const AboutMe = () => {
   const floatingAnimation = {
     y: [-10, 10, -10],
@@ -20,29 +20,9 @@ const AboutMe = () => {
         
         <div className="flex flex-col md:flex-row items-center gap-12">
           <div className="w-full md:w-1/2 relative">
-            <div className="bg-blue-400 rounded-full p-6 relative aspect-square max-w-[250px] lg:max-w-[300px] mx-auto">
-              <motion.div
-                animate={floatingAnimation}
-                className="relative w-full h-full"
-              >
-                <div className="absolute inset-0 bg-yellow-400 rounded-full transform -rotate-12 -z-10"></div>
-                
-                <div className="rounded-full overflow-hidden relative z-10 w-full h-full">
-                  <img
-                    src="https://res.cloudinary.com/dhw6yweku/image/upload/v1733667418/sasi007_a1qvjo.jpg"
-                    alt="Profile"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                
-                <div className="absolute top-4 left-8 right-4 text-white">
-                  {/* <h2 className="text-3xl font-bold mb-2">Hi I'm</h2>
-                  <h3 className="text-4xl font-bold">Sasi</h3> */}
-                </div>
-
-                
-              </motion.div>
-            </div>
+          <DecayCard width={200} height={300} image="https://...">
+  <h2>The<br/>Open Sea</h2>
+</DecayCard>
           </div>
 
           <div className="w-full md:w-1/2">
