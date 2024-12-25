@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from 'react';
 import { useTheme } from "next-themes";
 import {
   FaJsSquare,
@@ -7,99 +7,125 @@ import {
   FaReact,
   FaGithub,
   FaLinux,
+  FaCss3,
 } from "react-icons/fa";
-import { SiTailwindcss, SiJquery } from "react-icons/si";
-import { FaC } from "react-icons/fa6";
-
-// Add required styles to your global CSS file
-const styles = `
-@keyframes scroll {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-@keyframes scroll-reverse {
-  0% {
-    transform: translateX(-50%);
-  }
-  100% {
-    transform: translateX(0);
-  }
-}
-
-.animate-scroll {
-  animation: scroll 30s linear infinite;
-}
-
-.animate-scroll-reverse {
-  animation: scroll-reverse 30s linear infinite;
-}
-`;
+import { SiTailwindcss } from "react-icons/si";
 
 const TechScroll = () => {
   const { theme } = useTheme();
+  const [scrollPosition, setScrollPosition] = useState(0);
+  const requestRef = useRef();
+  const previousTimeRef = useRef();
 
   const row1Logos = [
     { name: "JavaScript", Icon: FaJsSquare },
     { name: "Bootstrap", Icon: FaBootstrap },
     { name: "Tailwind CSS", Icon: SiTailwindcss },
-    { name: "React.js", Icon: FaReact },
+    { name: "Reactjs", Icon: FaReact },
     { name: "Linux", Icon: FaLinux },
   ];
 
   const row2Logos = [
-    { name: "HTML5", Icon: FaHtml5 },
-    { name: "GitHub", Icon: FaGithub },
-    { name: "Linux", Icon: FaLinux },
-    { name: "React.js", Icon: FaReact },
+    { name: "CSS3", Icon: FaCss3 },
     { name: "Tailwind CSS", Icon: SiTailwindcss },
+    
+    { name: "Linux", Icon: FaLinux },
+    { name: "HTML5", Icon: FaHtml5 },
+    { name: "GitHub", Icon: FaGithub }
   ];
 
-  const ScrollingRow = ({ logos, reverse = false }) => (
-    <div className="flex overflow-hidden py-4 w-full relative">
-      {/* Reduced blur effect for mobile */}
-      <div className="absolute left-0 top-0 bottom-0 w-16 md:w-32 z-10">
-        <div className="w-full h-full bg-gradient-to-r from-[rgba(249,250,251,0.8)] via-[rgba(249,250,251,0.6)] to-transparent dark:from-[rgba(17,24,39,0.8)] dark:via-[rgba(17,24,39,0.6)]" />
-      </div>
-      <div
-        className={`flex gap-8 md:gap-16 whitespace-nowrap ${
-          reverse ? "animate-scroll-reverse" : "animate-scroll"
-        }`}
-        style={{ flexShrink: 0 }}
-      >
-        {[...logos, ...logos].map((logo, index) => (
-          <div
-            key={index}
-            className="flex items-center gap-2 md:gap-3 transition-colors duration-200"
-          >
-            <div className="w-8 h-8 md:w-12 md:h-12 flex items-center justify-center">
-              <logo.Icon className="w-6 h-6 md:w-10 md:h-10 text-gray-800 dark:text-gray-200" />
+  const animate = time => {
+    if (previousTimeRef.current !== undefined) {
+      const targetScrollPosition = window.scrollY;
+      const scrollDelta = (targetScrollPosition - scrollPosition) * 0.1;
+      
+      if (Math.abs(scrollDelta) > 0.1) {
+        setScrollPosition(prevPosition => prevPosition + scrollDelta);
+      }
+    }
+    previousTimeRef.current = time;
+    requestRef.current = requestAnimationFrame(animate);
+  };
+
+  useEffect(() => {
+    requestRef.current = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(requestRef.current);
+  }, [scrollPosition]);
+
+  const ScrollingRow = ({ logos, reverse = false }) => {
+    const calculateTransform = () => {
+      const baseSpeed = 0.2;
+      const scrollOffset = scrollPosition * baseSpeed;
+      const maxOffset = 1000;
+      const loopedOffset = scrollOffset % maxOffset;
+      return reverse ? -loopedOffset : loopedOffset;
+    };
+
+    const rowRef = useRef(null);
+
+    useEffect(() => {
+      const row = rowRef.current;
+      if (!row) return;
+
+      const resetPosition = () => {
+        const rowWidth = row.scrollWidth / 2;
+        if (Math.abs(calculateTransform()) > rowWidth) {
+          setScrollPosition(0);
+        }
+      };
+
+      resetPosition();
+    }, [scrollPosition]);
+
+    return (
+      <div className="flex overflow-hidden py-2 w-full relative">
+        <div className="absolute left-0 top-0 bottom-0 w-16 md:w-32 z-10">
+          <div className="w-full h-full bg-gradient-to-r from-gray-50/90 via-gray-50/70 to-transparent dark:from-gray-900/90 dark:via-gray-900/70" />
+        </div>
+        
+        <div
+          ref={rowRef}
+          className="flex gap-8 md:gap-16 whitespace-nowrap will-change-transform"
+          style={{
+            transform: `translateX(${calculateTransform()}px)`,
+            transition: 'transform 0.1s linear',
+            flexShrink: 0
+          }}
+        >
+          {[...logos, ...logos, ...logos].map((logo, index) => (
+            <div
+              key={`${logo.name}-${index}`}
+              className="flex items-center gap-2 md:gap-3 transition-colors duration-200"
+            >
+              <div className="w-8 h-8 md:w-12 md:h-12 flex items-center justify-center">
+                <logo.Icon 
+                  className="w-6 h-6 md:w-10 md:h-10 text-gray-800 dark:text-gray-200 transform hover:scale-110 transition-transform duration-200" 
+                />
+              </div>
+              <span className="text-gray-900 dark:text-white font-medium text-xs md:text-base whitespace-nowrap">
+                {logo.name}
+              </span>
             </div>
-            <span className="text-gray-900 dark:text-white font-medium text-xs md:text-base">
-              {logo.name}
-            </span>
-          </div>
-        ))}
+          ))}
+        </div>
+        
+        <div className="absolute right-0 top-0 bottom-0 w-16 md:w-32 z-10">
+          <div className="w-full h-full bg-gradient-to-l from-gray-50/90 via-gray-50/70 to-transparent dark:from-gray-900/90 dark:via-gray-900/70" />
+        </div>
       </div>
-      {/* Reduced blur effect for mobile */}
-      <div className="absolute right-0 top-0 bottom-0 w-16 md:w-32 z-10">
-        <div className="w-full h-full bg-gradient-to-l from-[rgba(249,250,251,0.8)] via-[rgba(249,250,251,0.6)] to-transparent dark:from-[rgba(17,24,39,0.8)] dark:via-[rgba(17,24,39,0.6)]" />
-      </div>
-    </div>
-  );
+    );
+  };
 
   return (
-    <div className="w-full bg-gray-50 dark:bg-gray-900 py-4 md:py-8 transition-colors duration-200">
+    <div className="w-full bg-gray-50 dark:bg-gray-900 py-4 md:py-6 transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 lg:px-24">
-        <ScrollingRow logos={row1Logos} />
-        <ScrollingRow logos={row2Logos} reverse={true} />
+        <div className="space-y-2">
+          <ScrollingRow logos={row1Logos} />
+          <ScrollingRow logos={row2Logos} reverse={true} />
+        </div>
       </div>
     </div>
   );
 };
 
-export default TechScroll;
+export default TechScroll;  

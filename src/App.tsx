@@ -15,6 +15,9 @@ import TechScroll from './components/TechScroll';
 import { useTheme } from "next-themes";
 import Navbar from './components/Navbar';
 import Homebar from './components/Home';
+import TimelineDemo from './components/About';
+TimelineDemo
+
 // Components and Interfaces
 interface Project {
   title: string;
@@ -119,7 +122,7 @@ const AppContent: React.FC = () => {
       <TechScroll />
 
       {/* About Section */}
-      <section id="about" className="py-16 bg-gray-100 dark:bg-gray-800 lg:px-12">
+      {/* <section id="about" className="py-16 bg-gray-100 dark:bg-gray-800 lg:px-12">
         <div className="container mx-auto px-6">
           <AnimatedSection direction="up">
             <h2 className="text-3xl font-bold text-center text-gray-800 dark:text-white mb-12">About Me</h2>
@@ -142,7 +145,8 @@ const AppContent: React.FC = () => {
             </div>
           </AnimatedSection>
         </div>
-      </section>
+      </section> */}
+      <TimelineDemo />
 
       {/* Projects Section */}
       <section id="projects" className="py-16 lg:px-10">
