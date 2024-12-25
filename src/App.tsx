@@ -16,7 +16,8 @@ import { useTheme } from "next-themes";
 import Navbar from './components/Navbar';
 import Homebar from './components/Home';
 import TimelineDemo from './components/About';
-TimelineDemo
+import AboutMe from './Aboutme';
+
 
 // Components and Interfaces
 interface Project {
@@ -120,7 +121,7 @@ const AppContent: React.FC = () => {
       <Navbar />
       <Homebar />  
       <TechScroll />
-
+      
       {/* About Section */}
       {/* <section id="about" className="py-16 bg-gray-100 dark:bg-gray-800 lg:px-12">
         <div className="container mx-auto px-6">
@@ -146,8 +147,10 @@ const AppContent: React.FC = () => {
           </AnimatedSection>
         </div>
       </section> */}
+      <AboutMe />
+      <SkillCard />
       <TimelineDemo />
-
+        
       {/* Projects Section */}
       <section id="projects" className="py-16 lg:px-10">
         <div className="container mx-auto px-6">
