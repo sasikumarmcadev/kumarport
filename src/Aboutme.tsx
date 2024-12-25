@@ -40,9 +40,7 @@ const AboutMe = () => {
                   <h3 className="text-4xl font-bold">Sasi</h3> */}
                 </div>
 
-                <div className="absolute -top-2 -right-2 w-4 h-4 bg-white rounded-full"></div>
-                <div className="absolute top-4 -left-2 w-2 h-2 bg-white rounded-full"></div>
-                <div className="absolute -top-4 left-8 w-3 h-3 bg-white rounded-full"></div>
+                
               </motion.div>
             </div>
           </div>
