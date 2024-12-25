@@ -1,48 +1,52 @@
 import React from 'react';
-import { 
-  Code2, 
-  FileCode2, 
-  Palette, 
-  Box, 
-  Cpu, 
-  Layout, 
-  Layers 
-} from 'lucide-react';
 
 interface SkillCardProps {
   skill: string;
 }
 
 const SkillCard: React.FC<SkillCardProps> = ({ skill }) => {
-  const getSkillIcon = () => {
-    switch (skill.toLowerCase()) {
-      case 'html5':
-        return <FileCode2 className="w-6 h-6 text-orange-500" />;
-      case 'css3':
-        return <Palette className="w-6 h-6 text-blue-500" />;
-      case 'javascript':
-        return <Code2 className="w-6 h-6 text-yellow-500" />;
-      case 'react.js':
-        return <Box className="w-6 h-6 text-blue-400" />;
-      case 'linux':
-        return <Cpu className="w-6 h-6 text-gray-600 dark:text-gray-400" />;
-      case 'bootstrap':
-        return <Layout className="w-6 h-6 text-purple-500" />;
-      case 'tailwind css':
-        return <Layers className="w-6 h-6 text-teal-500" />;
-      default:
-        return <Code2 className="w-6 h-6 text-gray-500" />;
+  const getSkillImage = () => {
+    const logoMap: { [key: string]: string } = {
+      'html5': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg',
+      'css3': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg',
+      'bootstrap': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg',
+      'javascript': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg',
+      'react.js': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg',
+      'linux': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg',
+      
+      'tailwind css': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-plain.svg'
+    };
+
+    const logoUrl = logoMap[skill.toLowerCase()];
+    
+    if (!logoUrl) {
+      // Fallback placeholder for unknown skills
+      return <img 
+        src="/api/placeholder/24/24"
+        alt={skill}
+        className="w-6 h-6"
+      />;
     }
+
+    return (
+      <img 
+        src={logoUrl}
+        alt={`${skill} logo`}
+        className="w-6 h-6"
+      />
+    );
   };
 
   return (
     <div className="bg-white dark:bg-gray-700 rounded-lg p-4 shadow-sm hover:shadow-md transition-shadow">
       <div className="flex flex-col items-center gap-2">
-        {getSkillIcon()}
-        <span className="text-gray-800 dark:text-gray-200 text-sm font-medium">{skill}</span>
+        {getSkillImage()}
+        <span className="text-gray-800 dark:text-gray-200 text-sm font-medium">
+          {skill}
+        </span>
       </div>
     </div>
   );
 };
 
-export default SkillCard;
+export default SkillCard; 

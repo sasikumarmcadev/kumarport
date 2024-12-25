@@ -1,13 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Sun, Moon, Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTheme } from 'next-themes';
 
-interface NavbarProps {
-  darkMode: boolean;
-  toggleDarkMode: () => void;
-}
-
-const Navbar: React.FC<NavbarProps> = ({ darkMode, toggleDarkMode }) => {
+const Navbar: React.FC = () => {
+  const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const observerRef = useRef<IntersectionObserver | null>(null);
@@ -19,6 +17,10 @@ const Navbar: React.FC<NavbarProps> = ({ darkMode, toggleDarkMode }) => {
     { name: 'Contact', id: 'contact' },
   ];
 
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     if (element) {
@@ -29,11 +31,10 @@ const Navbar: React.FC<NavbarProps> = ({ darkMode, toggleDarkMode }) => {
   };
 
   useEffect(() => {
-    // Create intersection observer
     const observerOptions = {
       root: null,
       rootMargin: '0px',
-      threshold: 0.5 // Trigger when 50% of the section is visible
+      threshold: 0.5
     };
 
     observerRef.current = new IntersectionObserver((entries) => {
@@ -44,7 +45,6 @@ const Navbar: React.FC<NavbarProps> = ({ darkMode, toggleDarkMode }) => {
       });
     }, observerOptions);
 
-    // Observe all section elements
     navItems.forEach((item) => {
       const element = document.getElementById(item.id);
       if (element && observerRef.current) {
@@ -52,7 +52,6 @@ const Navbar: React.FC<NavbarProps> = ({ darkMode, toggleDarkMode }) => {
       }
     });
 
-    // Cleanup observer on component unmount
     return () => {
       if (observerRef.current) {
         navItems.forEach((item) => {
@@ -64,6 +63,8 @@ const Navbar: React.FC<NavbarProps> = ({ darkMode, toggleDarkMode }) => {
       }
     };
   }, []);
+
+  if (!mounted) return null;
 
   return (
     <nav className="fixed w-full bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm z-50 lg:px-10">
@@ -98,19 +99,27 @@ const Navbar: React.FC<NavbarProps> = ({ darkMode, toggleDarkMode }) => {
               </div>
             ))}
             <button
-              onClick={toggleDarkMode}
+              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
               className="p-2 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
             >
-              {darkMode ? <Sun className="w-5 h-5 text-yellow-500" /> : <Moon className="w-5 h-5 text-gray-600" />}
+              {theme === 'dark' ? (
+                <Sun className="w-5 h-5 text-yellow-500" />
+              ) : (
+                <Moon className="w-5 h-5 text-gray-600" />
+              )}
             </button>
           </div>
 
           <div className="md:hidden flex items-center gap-4">
             <button
-              onClick={toggleDarkMode}
+              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
               className="p-2 rounded-lg bg-gray-100 dark:bg-gray-700"
             >
-              {darkMode ? <Sun className="w-5 h-5 text-yellow-500" /> : <Moon className="w-5 h-5 text-gray-600" />}
+              {theme === 'dark' ? (
+                <Sun className="w-5 h-5 text-yellow-500" />
+              ) : (
+                <Moon className="w-5 h-5 text-gray-600" />
+              )}
             </button>
             <button
               onClick={() => setIsOpen(!isOpen)}
@@ -121,7 +130,6 @@ const Navbar: React.FC<NavbarProps> = ({ darkMode, toggleDarkMode }) => {
           </div>
         </div>
 
-        {/* Mobile menu */}
         <AnimatePresence>
           {isOpen && (
             <motion.div

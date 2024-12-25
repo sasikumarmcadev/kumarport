@@ -1,118 +1,123 @@
 import React, { useEffect, useState } from 'react';
+import { ThemeProvider } from 'next-themes';
 import { motion } from 'framer-motion';
-import { Github, Linkedin, Mail } from 'lucide-react';
-import TypedEffect from './components/TypedEffect';
+import { Github, Linkedin, Mail, Moon, Sun } from 'lucide-react';
+import Typewriter from 'typewriter-effect';
 import ProjectsContainer from './components/ProjectsContainer';
 import ContactForm from './components/ContactForm';
-import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Education from './components/Education';
 import SkillCard from './components/SkillCard';
 import AnimatedSection from './components/AnimatedSection';
 import ScrollToTop from './components/ScrollToTop';
 import ProjectModal from './components/ProjectModal';
+import TechScroll from './components/TechScroll';
+import { useTheme } from "next-themes";
+import Navbar from './components/Navbar';
+import Homebar from './components/Home';
+// Components and Interfaces
+interface Project {
+  title: string;
+  description: string;
+  image: string;
+  demoLink: string;
+  githubLink: string;
+}
 
-const App: React.FC = () => {
-  const [darkMode, setDarkMode] = useState(false);
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+const ThemeToggle: React.FC = () => {
+  const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    if (darkMode) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-  }, [darkMode]);
+    setMounted(true);
+  }, []);
 
-  const projects = [
-    {
-      title: "Sona Lacehouse",
-      description: "Sona lacehouse online store built with React",
-      image: "https://pic.surf/lc5",
-      demoLink: "https://sonalacehouse-sivakasi.vercel.app/",
-      githubLink: "https://github.com/yourusername/project1"
-    },
-    {
-      title: "Vinayaga Crakers",
-      description: "Vinayaga Crackers online shop front-end design built with reactjs",
-      image: "https://pic.surf/q5a",
-      demoLink: "https://vinayagacrackers.vercel.app/",
-      githubLink: "https://github.com/yourusername/project2"
-    },
-    {
-      title: "Walmart clone App",
-      description: "Walmart clone app front-end design with reactjs",
-      image: "https://pic.surf/xnk",
-      demoLink: "https://walmart-clone-responsive.vercel.app/",
-      githubLink: "https://github.com/yourusername/project3"
-    },
-    {
-      title: "Social Media Analytics",
-      description: "Advanced analytics dashboard for social media metrics",
-      image: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&auto=format&fit=crop&q=60",
-      demoLink: "https://example.com/demo4",
-      githubLink: "https://github.com/yourusername/project4"
-    },
-    {
-      title: "AI Image Generator",
-      description: "Generate unique images using artificial intelligence",
-      image: "https://images.unsplash.com/photo-1547954575-855750c57bd3?w=800&auto=format&fit=crop&q=60",
-      demoLink: "https://example.com/demo5",
-      githubLink: "https://github.com/yourusername/project5"
-    }
-  ];
+  if (!mounted) return null;
 
-  const skills = [
-    'HTML5', 'CSS3', 'JavaScript', 'React.js', 
-    'Linux', 'Bootstrap', 'Tailwind CSS', 'Git'
-  ];
+  return (
+    <button
+      onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+      className="p-2 rounded-lg bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
+      aria-label="Toggle theme"
+    >
+      {theme === 'dark' ? (
+        <Sun className="w-5 h-5 text-yellow-500" />
+      ) : (
+        <Moon className="w-5 h-5 text-gray-700" />
+      )}
+    </button>
+  );
+};
+
+// const Navbar: React.FC = () => {
+//   return (
+//     <nav className="fixed w-full z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm">
+//       <div className="container mx-auto px-6 py-4 flex justify-between items-center">
+//         <a href="#" className="text-xl font-bold text-gray-800 dark:text-white">Portfolio</a>
+//         <div className="flex items-center gap-6">
+//           <a href="#about" className="text-gray-800 dark:text-white hover:text-blue-500 transition-colors">About</a>
+//           <a href="#projects" className="text-gray-800 dark:text-white hover:text-blue-500 transition-colors">Projects</a>
+//           <a href="#contact" className="text-gray-800 dark:text-white hover:text-blue-500 transition-colors">Contact</a>
+//           <ThemeToggle />
+//         </div>
+//       </div>
+//     </nav>
+//   );
+// };
+  
+// Data
+const projects: Project[] = [
+  {
+    title: "Sona Lacehouse",
+    description: "Sona lacehouse online store built with React",
+    image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1735041282/Project_1_c2b3oe.png",
+    demoLink: "https://sonalacehouse-sivakasi.vercel.app/",
+    githubLink: "https://github.com/yourusername/project1"
+  },
+  {
+    title: "Vinayaga Crakers",
+    description: "Vinayaga Crackers online shop front-end design built with reactjs",
+    image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1735041300/Project_2_haqnin.png",
+    demoLink: "https://vinayagacrackers.vercel.app/",
+    githubLink: "https://github.com/yourusername/project2"
+  },
+  {
+    title: "Walmart clone App",
+    description: "Walmart clone app front-end design with reactjs",
+    image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1735041311/Project_3_bwywkd.png",
+    demoLink: "https://walmart-clone-responsive.vercel.app/",
+    githubLink: "https://github.com/yourusername/project3"
+  },
+  {
+    title: "Social Media Analytics",
+    description: "Advanced analytics dashboard for social media metrics",
+    image: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&auto=format&fit=crop&q=60",
+    demoLink: "https://example.com/demo4",
+    githubLink: "https://github.com/yourusername/project4"
+  },
+  {
+    title: "AI Image Generator",
+    description: "Generate unique images using artificial intelligence",
+    image: "https://images.unsplash.com/photo-1547954575-855750c57bd3?w=800&auto=format&fit=crop&q=60",
+    demoLink: "https://example.com/demo5",
+    githubLink: "https://github.com/yourusername/project5"
+  }
+];
+
+const skills: string[] = [
+  'HTML5', 'CSS3', 'JavaScript', 'React.js', 
+  'Linux', 'Bootstrap', 'Tailwind CSS', 'Git'
+];
+
+const AppContent: React.FC = () => {
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
-      <Navbar darkMode={darkMode} toggleDarkMode={() => setDarkMode(!darkMode)} />
-      
-      {/* Hero Section */}
-      <section id="home" className="pt-32 pb-16 px-6 lg:pl-40">
-        <div className="container mx-auto flex flex-col-reverse lg:flex-row items-center gap-12">
-          <div className="flex-1">
-            <AnimatedSection direction="left">
-              <h2 className="text-4xl lg:text-5xl font-bold text-gray-800 dark:text-white mb-6">
-                Hi, I'm <span className="text-blue-600 dark:text-blue-400">Sasikumar</span>
-              </h2>
-              <TypedEffect />
-              <div className="flex gap-4 mt-8">
-                <a href="https://github.com/Sasikumar072004" target="_blank" className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400">
-                  <Github className="w-6 h-6" />
-                </a>
-                <a href="https://www.linkedin.com/in/sasikumarmca/" target="_blank" className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400">
-                  <Linkedin className="w-6 h-6" />
-                </a>
-                <a href="mailto:sasi93602075@gmail.com" target="_blank" className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400">
-                  <Mail className="w-6 h-6" />
-                </a>
-              </div>
-              
-            </AnimatedSection>
-          </div>
-          <AnimatedSection direction="right" className="flex-1 lg:pr-[80px]">
-            <motion.img
-              src="https://res.cloudinary.com/dhw6yweku/image/upload/v1733667418/sasi007_a1qvjo.jpg"
-              alt="Profile"
-              className="rounded-full w-60 h-60 lg:w-[400px] lg:h-[400px] object-cover  mx-auto shadow-lg"
-              animate={{
-                y: [0, -10, 0],
-              }}
-              transition={{
-                duration: 2,
-                repeat: Infinity,
-                ease: "easeInOut"
-              }}
-            />
-          </AnimatedSection>
-        </div>
-      </section>
+      <Navbar />
+      <Homebar />  
+      <TechScroll />
 
-      {/* Rest of the code remains the same... */}
       {/* About Section */}
       <section id="about" className="py-16 bg-gray-100 dark:bg-gray-800 lg:px-12">
         <div className="container mx-auto px-6">
@@ -173,6 +178,14 @@ const App: React.FC = () => {
         />
       )}
     </div>
+  );
+};
+
+const App: React.FC = () => {
+  return (
+    <ThemeProvider enableSystem defaultTheme="system" attribute="class">
+      <AppContent />
+    </ThemeProvider>
   );
 };
 
