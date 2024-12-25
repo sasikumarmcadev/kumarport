@@ -18,6 +18,7 @@ const TechScroll = () => {
   const previousTimeRef = useRef();
 
   const row1Logos = [
+    { name: "Reactjs", Icon: FaReact },
     { name: "JavaScript", Icon: FaJsSquare },
     { name: "Bootstrap", Icon: FaBootstrap },
     { name: "Tailwind CSS", Icon: SiTailwindcss },
@@ -28,7 +29,6 @@ const TechScroll = () => {
   const row2Logos = [
     { name: "CSS3", Icon: FaCss3 },
     { name: "Tailwind CSS", Icon: SiTailwindcss },
-    
     { name: "Linux", Icon: FaLinux },
     { name: "HTML5", Icon: FaHtml5 },
     { name: "GitHub", Icon: FaGithub }
