@@ -1,12 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { ThemeProvider } from 'next-themes';
-import { motion } from 'framer-motion';
 import { Github, Linkedin, Mail, Moon, Sun } from 'lucide-react';
-import Typewriter from 'typewriter-effect';
 import ProjectsContainer from './components/ProjectsContainer';
 import ContactForm from './components/ContactForm';
 import Footer from './components/Footer';
-import Education from './components/Education';
 import SkillCard from './components/SkillCard';
 import AnimatedSection from './components/AnimatedSection';
 import ScrollToTop from './components/ScrollToTop';
@@ -17,7 +14,8 @@ import Navbar from './components/Navbar';
 import Homebar from './components/Home';
 import TimelineDemo from './components/About';
 import AboutMe from './Aboutme';
-  
+
+
 
 // Components and Interfaces
 interface Project {
@@ -119,6 +117,7 @@ const AppContent: React.FC = () => {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
       <Navbar />
+      
       <Homebar />  
       <TechScroll />
       
@@ -150,7 +149,6 @@ const AppContent: React.FC = () => {
       <AboutMe />
       <SkillCard />
       <TimelineDemo />
-        
       {/* Projects Section */}
       <section id="projects" className="py-16 lg:px-10">
         <div className="container mx-auto px-6">
