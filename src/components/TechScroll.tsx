@@ -16,9 +16,9 @@ const TechScroll = () => {
   const [scrollPosition, setScrollPosition] = useState(0);
   const requestRef = useRef();
   const previousTimeRef = useRef();
+  const autoScrollRef = useRef(0);
 
   const row1Logos = [
-    { name: "Reactjs", Icon: FaReact },
     { name: "JavaScript", Icon: FaJsSquare },
     { name: "Bootstrap", Icon: FaBootstrap },
     { name: "Tailwind CSS", Icon: SiTailwindcss },
@@ -39,9 +39,11 @@ const TechScroll = () => {
       const targetScrollPosition = window.scrollY;
       const scrollDelta = (targetScrollPosition - scrollPosition) * 0.1;
       
-      if (Math.abs(scrollDelta) > 0.1) {
-        setScrollPosition(prevPosition => prevPosition + scrollDelta);
-      }
+      // Add auto-scroll functionality
+      autoScrollRef.current += 0.5;
+      const newPosition = scrollPosition + scrollDelta + 0.5;
+      
+      setScrollPosition(newPosition);
     }
     previousTimeRef.current = time;
     requestRef.current = requestAnimationFrame(animate);
@@ -54,11 +56,17 @@ const TechScroll = () => {
 
   const ScrollingRow = ({ logos, reverse = false }) => {
     const calculateTransform = () => {
-      const baseSpeed = 0.2;
-      const scrollOffset = scrollPosition * baseSpeed;
+      const baseSpeed = reverse ? -0.9 : 0.9;
+      const scrollOffset = (scrollPosition + autoScrollRef.current) * baseSpeed;
       const maxOffset = 1000;
-      const loopedOffset = scrollOffset % maxOffset;
-      return reverse ? -loopedOffset : loopedOffset;
+      let loopedOffset = scrollOffset % maxOffset;
+      
+      // Ensure content appears from left side
+      if (!reverse && loopedOffset > 0) {
+        loopedOffset = -maxOffset + loopedOffset;
+      }
+      
+      return loopedOffset;
     };
 
     const rowRef = useRef(null);
@@ -71,6 +79,7 @@ const TechScroll = () => {
         const rowWidth = row.scrollWidth / 2;
         if (Math.abs(calculateTransform()) > rowWidth) {
           setScrollPosition(0);
+          autoScrollRef.current = 0;
         }
       };
 
@@ -92,7 +101,7 @@ const TechScroll = () => {
             flexShrink: 0
           }}
         >
-          {[...logos, ...logos, ...logos].map((logo, index) => (
+          {[...logos, ...logos, ...logos, ...logos].map((logo, index) => (
             <div
               key={`${logo.name}-${index}`}
               className="flex items-center gap-2 md:gap-3 transition-colors duration-200"
@@ -128,4 +137,4 @@ const TechScroll = () => {
   );
 };
 
-export default TechScroll;  
+export default TechScroll;
