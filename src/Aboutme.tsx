@@ -1,14 +1,28 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import DecayCard from './components/DecayCard';
+
 const AboutMe = () => {
-  const floatingAnimation = {
-    y: [-10, 10, -10],
-    transition: {
-      duration: 4,
-      repeat: Infinity,
-      ease: "easeInOut"
-    }
+  const handleDownload = () => {
+    // Create an anchor element
+    const link = document.createElement('a');
+    
+    // Set the file path and name
+    link.href = '/public/assests/sasikumar.pdf';
+    
+    // Set download attribute with desired filename
+    link.setAttribute('download', 'sasikumar.pdf');
+    
+    // Hide the anchor element
+    link.style.display = 'none';
+    
+    // Add to document
+    document.body.appendChild(link);
+    
+    // Trigger click event
+    link.click();
+    
+    // Remove the element
+    document.body.removeChild(link);
   };
 
   return (
@@ -20,9 +34,9 @@ const AboutMe = () => {
         
         <div className="flex flex-col md:flex-row items-center gap-12">
           <div className="w-full md:w-1/2 relative">
-          <DecayCard width={200} height={300} image="https://...">
-  <h2>The<br/>Open Sea</h2>
-</DecayCard>
+            <DecayCard width={200} height={300} image="/assets/profile.jpg">
+              <h2>The<br/>Open Sea</h2>
+            </DecayCard>
           </div>
 
           <div className="w-full md:w-1/2">
@@ -36,15 +50,28 @@ const AboutMe = () => {
                 web applications. Skilled in HTML, CSS, JavaScript, and React.js, I enjoy
                 transforming ideas into engaging digital experiences.
               </p>
-              {/* <div className="italic text-gray-500 dark:text-gray-400">
-                'Code is like humor. When you have to explain it, it's bad.'
-              </div> */}
-              <button 
-                className="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg transition-colors duration-300 font-semibold"
-                onClick={() => window.open('/path-to-cv.pdf', '_blank')}
-              >
-                Download CV
-              </button>
+              
+              <div className="relative inline-block">
+                <button 
+                  onClick={handleDownload}
+                  className="group relative w-[150px] h-[40px] cursor-pointer flex items-center border-2 border-[#323232] shadow-[4px_4px_#323232] bg-[#eee] rounded-lg overflow-hidden hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] transition-all duration-300"
+                >
+                  <span className="transform translate-x-[22px] text-[#323232] font-semibold transition-all duration-300 group-hover:text-transparent">
+                    Resume
+                  </span>
+                  <span className="absolute transform translate-x-[109px] h-full w-[39px] bg-[#dedede] flex items-center justify-center transition-all duration-300 group-hover:w-[148px] group-hover:translate-x-0">
+                    <svg 
+                      xmlns="http://www.w3.org/2000/svg" 
+                      viewBox="0 0 35 35" 
+                      className="w-5 fill-[#323232]"
+                    >
+                      <path d="M17.5,22.131a1.249,1.249,0,0,1-1.25-1.25V2.187a1.25,1.25,0,0,1,2.5,0V20.881A1.25,1.25,0,0,1,17.5,22.131Z" />
+                      <path d="M17.5,22.693a3.189,3.189,0,0,1-2.262-.936L8.487,15.006a1.249,1.249,0,0,1,1.767-1.767l6.751,6.751a.7.7,0,0,0,.99,0l6.751-6.751a1.25,1.25,0,0,1,1.768,1.767l-6.752,6.751A3.191,3.191,0,0,1,17.5,22.693Z" />
+                      <path d="M31.436,34.063H3.564A3.318,3.318,0,0,1,.25,30.749V22.011a1.25,1.25,0,0,1,2.5,0v8.738a.815.815,0,0,0,.814.814H31.436a.815.815,0,0,0,.814-.814V22.011a1.25,1.25,0,1,1,2.5,0v8.738A3.318,3.318,0,0,1,31.436,34.063Z" />
+                    </svg>
+                  </span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
