@@ -56,7 +56,7 @@ const TechScroll = () => {
 
   const ScrollingRow = ({ logos, reverse = false }) => {
     const calculateTransform = () => {
-      const baseSpeed = reverse ? -0.9 : 0.9;
+      const baseSpeed = reverse ? -0.3 : 0.3;
       const scrollOffset = (scrollPosition + autoScrollRef.current) * baseSpeed;
       const maxOffset = 1000;
       let loopedOffset = scrollOffset % maxOffset;
