@@ -3,7 +3,7 @@ import { gsap } from "gsap";
 
 import './DecayCard.css';
 
-const DecayCard = ({ width = 300, height = 400, image = 'https://images.unsplash.com/photo-1722784531767-82dcea9be179?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHwyNDN8fHxlbnwwfHx8fHw%3D', children }) => {
+const DecayCard = ({ width = 600, height = 600, image = 'https://images.unsplash.com/photo-1722784531767-82dcea9be179?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHwyNDN8fHxlbnwwfHx8fHw%3D', children }) => {
   const svgRef = useRef(null);
   const displacementMapRef = useRef(null);
   const cursor = useRef({ x: window.innerWidth / 2, y: window.innerHeight / 2 });
@@ -103,10 +103,17 @@ const DecayCard = ({ width = 300, height = 400, image = 'https://images.unsplash
   return (
     <div className="content lg:ml-32" style={{ width: `${width}px`, height: `${height}px` }} ref={svgRef}>
       <svg
-        viewBox="-60 -75 720 900"
+        viewBox="-100 -100 1200 1200"
         preserveAspectRatio="xMidYMid slice"
         className="svg"
       >
+        {/* Define the circular clip path */}
+        <defs>
+          <clipPath id="circleClip">
+            <circle cx="500" cy="500" r="500" />
+          </clipPath>
+        </defs>
+        
         <filter id="imgFilter">
           <feTurbulence
             type="turbulence"
@@ -134,13 +141,13 @@ const DecayCard = ({ width = 300, height = 400, image = 'https://images.unsplash
             result="displacementMap3"
           />
         </filter>
-        <g>
+        <g clipPath="url(#circleClip)">
           <image
-            href= "https://res.cloudinary.com/dhw6yweku/image/upload/v1733667418/sasi007_a1qvjo.jpg"
+            href="https://res.cloudinary.com/dhw6yweku/image/upload/v1733667418/sasi007_a1qvjo.jpg"
             x="0"
             y="0"
-            width="600"
-            height="750"
+            width="1000"
+            height="1000"
             filter="url(#imgFilter)"
             preserveAspectRatio="xMidYMid slice"
           />
