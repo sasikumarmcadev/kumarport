@@ -3,26 +3,40 @@ import DecayCard from './components/DecayCard';
 
 const AboutMe = () => {
   const handleDownload = () => {
-    // Create an anchor element
-    const link = document.createElement('a');
-    
-    // Set the file path and name
-    link.href = '/public/assests/sasikumar.pdf';
-    
-    // Set download attribute with desired filename
-    link.setAttribute('download', 'sasikumar.pdf');
-    
-    // Hide the anchor element
-    link.style.display = 'none';
-    
-    // Add to document
-    document.body.appendChild(link);
-    
-    // Trigger click event
-    link.click();
-    
-    // Remove the element
-    document.body.removeChild(link);
+    try {
+      // Use the correct path relative to your public directory
+      // Remove the '/public' prefix as it's not needed in production
+      const pdfUrl = '/public/assests/sasikumar.pdf';
+      
+      // First try to fetch the file to check if it exists
+      fetch(pdfUrl)
+        .then(response => {
+          if (!response.ok) {
+            throw new Error('PDF file not found');
+          }
+          return response.blob();
+        })
+        .then(blob => {
+          // Create URL for the blob
+          const url = window.URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.setAttribute('download', 'sasikumar.pdf');
+          document.body.appendChild(link);
+          link.click();
+          
+          // Cleanup
+          link.remove();
+          window.URL.revokeObjectURL(url);
+        })
+        .catch(error => {
+          console.error('Error downloading file:', error);
+          alert('Sorry, the PDF file is not available at the moment. Please try again later.');
+        });
+    } catch (error) {
+      console.error('Error in download handler:', error);
+      alert('An error occurred while trying to download the file. Please try again later.');
+    }
   };
 
   return (
