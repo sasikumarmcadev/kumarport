@@ -1,10 +1,12 @@
+"use client";
 import React, { useState } from 'react';
 import { Send } from 'lucide-react';
 import { initializeApp } from 'firebase/app';
 import { getDatabase, push, ref } from 'firebase/database';
 import axios from 'axios';
+import { CardBody, CardContainer, CardItem } from "./3d-card";
 
-// Firebase configuration with full URL
+// Firebase configuration remains the same
 const firebaseConfig = {
   apiKey: "AIzaSyBhk5OHoZAVLw1tzSGgcmfIz0O2AHF0k6U",
   authDomain: "sasiportfolio-6b974.firebaseapp.com",
@@ -28,6 +30,7 @@ const ContactForm = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
 
+  // Existing handlers remain the same
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({
@@ -39,7 +42,7 @@ const ContactForm = () => {
   const sendBrevoEmail = async (formData: { name: string; email: string; message: string }) => {
     try {
       const response = await axios.post(
-        'https://api.brevo.com/v3/smtp/email', 
+        'https://api.brevo.com/v3/smtp/email',
         {
           sender: {
             name: formData.name,
@@ -63,27 +66,23 @@ const ContactForm = () => {
               </body>
             </html>
           `
-        }, 
+        },
         {
           headers: {
-            'api-key': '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', // Hardcoded API key
+            'api-key': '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',
             'Content-Type': 'application/json',
             'accept': 'application/json'
           }
         }
       );
-
       console.log('Email sending response:', response.data);
       return true;
     } catch (error) {
       console.error('Detailed error sending email:', error);
-      
-      // Log more detailed error information
       if (axios.isAxiosError(error)) {
         console.error('Error response:', error.response?.data);
         console.error('Error status:', error.response?.status);
       }
-      
       return false;
     }
   };
@@ -94,7 +93,6 @@ const ContactForm = () => {
     setSubmitStatus('idle');
 
     try {
-      // Save to Firebase Realtime Database
       const contactsRef = ref(database, 'contacts');
       await push(contactsRef, {
         name: formData.name,
@@ -103,12 +101,10 @@ const ContactForm = () => {
         timestamp: Date.now()
       });
 
-      // Send email via Brevo
       const emailSent = await sendBrevoEmail(formData);
 
       if (emailSent) {
         setSubmitStatus('success');
-        // Reset form
         setFormData({
           name: '',
           email: '',
@@ -126,79 +122,98 @@ const ContactForm = () => {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="max-w-lg mx-auto">
-      <div className="mb-6">
-        <label htmlFor="name" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-          Name
-        </label>
-        <input
-          type="text"
-          id="name"
-          name="name"
-          value={formData.name}
-          onChange={handleChange}
-          required
-          disabled={isSubmitting}
-          className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-800 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:opacity-50"
-        />
-      </div>
-      <div className="mb-6">
-        <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-          Email
-        </label>
-        <input
-          type="email"
-          id="email"
-          name="email"
-          value={formData.email}
-          onChange={handleChange}
-          required
-          disabled={isSubmitting}
-          className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-800 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:opacity-50"
-        />
-      </div>
-      <div className="mb-6">
-        <label htmlFor="message" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-          Message
-        </label>
-        <textarea
-          id="message"
-          name="message"
-          value={formData.message}
-          onChange={handleChange}
-          required
-          rows={4}
-          disabled={isSubmitting}
-          className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-800 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:opacity-50"
-        />
-      </div>
+    <CardContainer className="inter-var">
+      <CardBody className="bg-gray-50 relative group/card dark:hover:shadow-2xl dark:hover:shadow-emerald-500/[0.1] dark:bg-slate-900 dark:border-white/[0.2] border-black/[0.1] w-auto sm:w-[35rem] h-auto rounded-xl p-12 border">
+        <CardItem
+          translateZ="100"
+          className="text-xl font-bold text-neutral-600 dark:text-white mb-6"
+        >
+          Get in Touch
+        </CardItem>
+        
+        <form onSubmit={handleSubmit} className="space-y-6">
+          <CardItem translateZ="100" className="w-full">
+            <label htmlFor="name" className="block text-sm font-medium text-neutral-600 dark:text-neutral-300 mb-2">
+              Name
+            </label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              value={formData.name}
+              onChange={handleChange}
+              required
+              disabled={isSubmitting}
+              className="w-full px-4 py-2 rounded-lg border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-800 text-neutral-800 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:border-transparent disabled:opacity-50"
+            />
+          </CardItem>
 
-      {submitStatus === 'success' && (
-        <div className="mb-4 text-green-600 text-center">
-          Message sent successfully!
-        </div>
-      )}
+          <CardItem translateZ="100" className="w-full">
+            <label htmlFor="email" className="block text-sm font-medium text-neutral-600 dark:text-neutral-300 mb-2">
+              Email
+            </label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
+              required
+              disabled={isSubmitting}
+              className="w-full px-4 py-2 rounded-lg border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-800 text-neutral-800 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:border-transparent disabled:opacity-50"
+            />
+          </CardItem>
 
-      {submitStatus === 'error' && (
-        <div className="mb-4 text-red-600 text-center">
-          Failed to send message. Please try again.
-        </div>
-      )}
+          <CardItem translateZ="100" className="w-full">
+            <label htmlFor="message" className="block text-sm font-medium text-neutral-600 dark:text-neutral-300 mb-2">
+              Message
+            </label>
+            <textarea
+              id="message"
+              name="message"
+              value={formData.message}
+              onChange={handleChange}
+              required
+              rows={4}
+              disabled={isSubmitting}
+              className="w-full px-4 py-2 rounded-lg border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-800 text-neutral-800 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:border-transparent disabled:opacity-50"
+            />
+          </CardItem>
 
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-      >
-        {isSubmitting ? (
-          <>Sending...</>
-        ) : (
-          <>
-            <Send className="w-4 h-4" /> Send Message
-          </>
-        )}
-      </button>
-    </form>
+          {submitStatus === 'success' && (
+            <CardItem translateZ="100" className="w-full">
+              <div className="text-emerald-600 dark:text-emerald-400 text-center">
+                Message sent successfully!
+              </div>
+            </CardItem>
+          )}
+
+          {submitStatus === 'error' && (
+            <CardItem translateZ="100" className="w-full">
+              <div className="text-red-600 dark:text-red-400 text-center">
+                Failed to send message. Please try again.
+              </div>
+            </CardItem>
+          )}
+
+          <CardItem translateZ="100" className="w-full">
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-blue-700 dark:bg-blue-700 text-white rounded-lg hover:bg-blue-800 dark:hover:bg-blue-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed font-medium"
+            >
+              {isSubmitting ? (
+                <>Sending...</>
+              ) : (
+                <>
+                  <Send className="w-4 h-4" /> Send Message
+                </>
+              )}
+            </button>
+          </CardItem>
+        </form>
+      </CardBody>
+    </CardContainer>
   );
 };
 
