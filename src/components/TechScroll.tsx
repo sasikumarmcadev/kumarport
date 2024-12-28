@@ -37,7 +37,7 @@ const TechScroll = () => {
   const animate = time => {
     if (previousTimeRef.current !== undefined) {
       const targetScrollPosition = window.scrollY;
-      const scrollDelta = (targetScrollPosition - scrollPosition) * 0.1;
+      const scrollDelta = (targetScrollPosition - scrollPosition) * 0.5;
       
       // Add auto-scroll functionality
       autoScrollRef.current += 0.5;
