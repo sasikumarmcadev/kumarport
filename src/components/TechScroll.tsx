@@ -27,11 +27,11 @@ const TechScroll = () => {
   ];
 
   const row2Logos = [
-    { name: "CSS3", Icon: FaCss3 },
     { name: "Tailwind CSS", Icon: SiTailwindcss },
     { name: "Linux", Icon: FaLinux },
+    { name: "CSS3", Icon: FaCss3 },
     { name: "HTML5", Icon: FaHtml5 },
-    { name: "GitHub", Icon: FaGithub }
+    { name: "GitHub", Icon: FaGithub },
   ];
 
   const animate = time => {

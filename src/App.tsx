@@ -72,7 +72,7 @@ const ThemeToggle: React.FC = () => {
 const projects: Project[] = [
   {
     title: "Sona Lacehouse",
-    description: "Sona lacehouse online store built with React",
+    description: "Sona lacehouse online store built with React ",
     image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1735041282/Project_1_c2b3oe.png",
     demoLink: "https://sonalacehouse-sivakasi.vercel.app/",
     githubLink: "https://github.com/yourusername/project1"
