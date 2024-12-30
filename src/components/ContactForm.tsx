@@ -123,16 +123,16 @@ const ContactForm = () => {
 
   return (
     <CardContainer className="inter-var">
-      <CardBody className="bg-gray-50 relative group/card dark:hover:shadow-2xl dark:hover:shadow-emerald-500/[0.1] dark:bg-slate-900 dark:border-white/[0.2] border-black/[0.1] w-auto sm:w-[35rem] h-auto rounded-xl p-12 border">
+      <CardBody className="bg-gray-200 relative group/card dark:hover:shadow-2xl dark:hover:shadow-emerald-500/[0.1] dark:bg-slate-900 dark:border-white/[0.2] border-black/[0.1] w-auto sm:w-[35rem] h-auto rounded-xl p-12 border">
         <CardItem
-          translateZ="100"
+          translateZ="150"
           className="text-xl font-bold text-neutral-600 dark:text-white mb-6"
         >
           Get in Touch
         </CardItem>
         
         <form onSubmit={handleSubmit} className="space-y-6">
-          <CardItem translateZ="100" className="w-full">
+          <CardItem translateZ="150" className="w-full">
             <label htmlFor="name" className="block text-sm font-medium text-neutral-600 dark:text-neutral-300 mb-2">
               Name
             </label>
@@ -148,7 +148,7 @@ const ContactForm = () => {
             />
           </CardItem>
 
-          <CardItem translateZ="100" className="w-full">
+          <CardItem translateZ="150" className="w-full">
             <label htmlFor="email" className="block text-sm font-medium text-neutral-600 dark:text-neutral-300 mb-2">
               Email
             </label>
@@ -164,7 +164,7 @@ const ContactForm = () => {
             />
           </CardItem>
 
-          <CardItem translateZ="100" className="w-full">
+          <CardItem translateZ="150" className="w-full">
             <label htmlFor="message" className="block text-sm font-medium text-neutral-600 dark:text-neutral-300 mb-2">
               Message
             </label>
@@ -181,7 +181,7 @@ const ContactForm = () => {
           </CardItem>
 
           {submitStatus === 'success' && (
-            <CardItem translateZ="100" className="w-full">
+            <CardItem translateZ="150" className="w-full">
               <div className="text-emerald-600 dark:text-emerald-400 text-center">
                 Message sent successfully!
               </div>
@@ -189,14 +189,14 @@ const ContactForm = () => {
           )}
 
           {submitStatus === 'error' && (
-            <CardItem translateZ="100" className="w-full">
+            <CardItem translateZ="150" className="w-full">
               <div className="text-red-600 dark:text-red-400 text-center">
                 Failed to send message. Please try again.
               </div>
             </CardItem>
           )}
 
-          <CardItem translateZ="100" className="w-full">
+          <CardItem translateZ="150" className="w-full">
             <button
               type="submit"
               disabled={isSubmitting}
