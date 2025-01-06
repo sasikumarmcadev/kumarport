@@ -6,6 +6,7 @@ import { getDatabase, push, ref } from 'firebase/database';
 import axios from 'axios';
 import { CardBody, CardContainer, CardItem } from "./3d-card";
 
+// Firebase configuration remains the same
 const firebaseConfig = {
   apiKey: "AIzaSyBhk5OHoZAVLw1tzSGgcmfIz0O2AHF0k6U",
   authDomain: "sasiportfolio-6b974.firebaseapp.com",
@@ -16,6 +17,7 @@ const firebaseConfig = {
   measurementId: "G-YJD4Q7QKZ2"
 };
 
+// Initialize Firebase
 const app = initializeApp(firebaseConfig);
 const database = getDatabase(app);
 
@@ -28,33 +30,13 @@ const ContactForm = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
 
+  // Existing handlers remain the same
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({
       ...prev,
       [name]: value
     }));
-  };
-
-  const handleDownload = async () => {
-    try {
-      const response = await fetch('/src/assets/Sasiresume.pdf');
-      if (response.ok) {
-        const blob = await response.blob();
-        const url = window.URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = '/src/assets/Sasiresume.pdf';
-        document.body.appendChild(a);
-        a.click();
-        window.URL.revokeObjectURL(url);
-        document.body.removeChild(a);
-      } else {
-        alert('Failed to download the PDF. Please try again.');
-      }
-    } catch (error) {
-      alert('Error downloading the PDF. Please try again.');
-    }
   };
 
   const sendBrevoEmail = async (formData: { name: string; email: string; message: string }) => {
@@ -219,13 +201,12 @@ const ContactForm = () => {
               type="submit"
               disabled={isSubmitting}
               className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-blue-700 dark:bg-blue-700 text-white rounded-lg hover:bg-blue-800 dark:hover:bg-blue-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed font-medium"
-              onClick={handleDownload}
             >
               {isSubmitting ? (
                 <>Sending...</>
               ) : (
                 <>
-                  <Send className="w-4 h-4" /> Download Certificate
+                  <Send className="w-4 h-4" /> Send Message
                 </>
               )}
             </button>
