@@ -20,27 +20,27 @@ const AboutMe = () => {
   };
 
   return (
-    <section id="about" className="min-h-screen bg-gray-100 dark:bg-slate-800 p-4 sm:p-6 md:p-10 transition-colors duration-300 mt-10">
+    <section id="about" className="min-h-screen bg-gray-100 dark:bg-slate-800 p-10 transition-colors duration-300 mt-10">
       <div className="max-w-6xl mx-auto">
         {showError && (
-          <div className="fixed top-4 left-4 right-4 md:left-auto md:right-4 md:w-96 z-50 bg-red-100 border border-red-400 text-red-700 px-3 py-2 sm:px-4 sm:py-3 rounded shadow-lg">
+          <div className="fixed top-4 right-4 z-50 w-96 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded shadow-lg">
             <div className="flex items-center">
-              <svg className="h-5 w-5 sm:h-6 sm:w-6 text-red-500 mr-2 sm:mr-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="h-6 w-6 text-red-500 mr-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
-              <div className="flex-1 min-w-0">
-                <div className="font-bold text-sm sm:text-base">Error</div>
-                <div className="text-xs sm:text-sm truncate">Resume download failed. Please try again later.</div>
+              <div>
+                <div className="font-bold">Error</div>
+                <div className="text-sm">Resume download failed. Please try again later.</div>
               </div>
             </div>
           </div>
         )}
 
-        <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-8 sm:mb-12 text-center">
+        <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-12 text-center">
           About Me
         </h1>
         
-        <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12">
+        <div className="flex flex-col md:flex-row items-center gap-12">
           <div className="w-full md:w-1/2 relative">
             <DecayCard width={200} height={300} image="/assets/profile.jpg">
               <h2>The<br/>Open Sea</h2>
@@ -48,11 +48,11 @@ const AboutMe = () => {
           </div>
 
           <div className="w-full md:w-1/2">
-            <div className="space-y-4 sm:space-y-6">
-              <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">
+            <div className="space-y-6">
+              <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
                 Who I am?
               </h2>
-              <div className="text-base sm:text-lg text-gray-600 dark:text-gray-300">
+              <div className="text-xm text-gray-600 dark:text-gray-300">
                 I'm a passionate Frontend Developer with expertise in front-end
                 development, focused on creating visually appealing and functional
                 web applications. Skilled in HTML, CSS, JavaScript, and React.js, I enjoy
