@@ -22,19 +22,19 @@ const AboutMe = () => {
   return (
     <section id="about" className="min-h-screen bg-gray-100 dark:bg-slate-800 p-10 transition-colors duration-300 mt-10">
       <div className="max-w-6xl mx-auto">
-        {showError && (
-          <div className="fixed top-4 right-4 z-50 w-96 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded shadow-lg">
-            <div className="flex items-center">
-              <svg className="h-6 w-6 text-red-500 mr-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <div>
-                <div className="font-bold">Error</div>
-                <div className="text-sm">Resume download failed. Please try again later.</div>
-              </div>
-            </div>
-          </div>
-        )}
+      {showError && (
+  <div className="fixed top-4 right-4 z-50 w-full max-w-[320px] sm:max-w-[384px] mx-4 sm:mx-0 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded shadow-lg">
+    <div className="flex items-center">
+      <svg className="h-5 w-5 sm:h-6 sm:w-6 text-red-500 mr-3 sm:mr-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <div>
+        <div className="font-bold text-sm sm:text-base">Error</div>
+        <div className="text-xs sm:text-sm">Resume download failed. Please try again later.</div>
+      </div>
+    </div>
+  </div>
+)}
 
         <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-12 text-center">
           About Me
