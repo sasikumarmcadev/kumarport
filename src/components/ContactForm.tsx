@@ -1,12 +1,11 @@
 "use client";
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { Send } from 'lucide-react';
 import { initializeApp } from 'firebase/app';
 import { getDatabase, push, ref } from 'firebase/database';
 import axios from 'axios';
 import { CardBody, CardContainer, CardItem } from "./3d-card";
 
-// Firebase configuration remains the same
 const firebaseConfig = {
   apiKey: "AIzaSyBhk5OHoZAVLw1tzSGgcmfIz0O2AHF0k6U",
   authDomain: "sasiportfolio-6b974.firebaseapp.com",
@@ -17,26 +16,45 @@ const firebaseConfig = {
   measurementId: "G-YJD4Q7QKZ2"
 };
 
-// Initialize Firebase
 const app = initializeApp(firebaseConfig);
 const database = getDatabase(app);
 
 const ContactForm = () => {
+  const formRef = useRef<HTMLFormElement>(null);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     message: ''
   });
+  const [fieldErrors, setFieldErrors] = useState({
+    name: false,
+    email: false,
+    message: false
+  });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
 
-  // Existing handlers remain the same
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({
       ...prev,
       [name]: value
     }));
+    // Clear error when user starts typing
+    setFieldErrors(prev => ({
+      ...prev,
+      [name]: false
+    }));
+  };
+
+  const validateForm = () => {
+    const errors = {
+      name: !formData.name.trim(),
+      email: !formData.email.trim(),
+      message: !formData.message.trim()
+    };
+    setFieldErrors(errors);
+    return !Object.values(errors).some(error => error);
   };
 
   const sendBrevoEmail = async (formData: { name: string; email: string; message: string }) => {
@@ -75,7 +93,6 @@ const ContactForm = () => {
           }
         }
       );
-      console.log('Email sending response:', response.data);
       return true;
     } catch (error) {
       console.error('Detailed error sending email:', error);
@@ -89,6 +106,11 @@ const ContactForm = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    
+    if (!validateForm()) {
+      return;
+    }
+
     setIsSubmitting(true);
     setSubmitStatus('idle');
 
@@ -131,7 +153,7 @@ const ContactForm = () => {
           Get in Touch
         </CardItem>
         
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <form ref={formRef} onSubmit={handleSubmit} className="space-y-6" noValidate>
           <CardItem translateZ="150" className="w-full">
             <label htmlFor="name" className="block text-sm font-medium text-neutral-600 dark:text-neutral-300 mb-2">
               Name
@@ -146,6 +168,11 @@ const ContactForm = () => {
               disabled={isSubmitting}
               className="w-full px-4 py-2 rounded-lg border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-800 text-neutral-800 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:border-transparent disabled:opacity-50"
             />
+            {fieldErrors.name && (
+              <div className="text-red-600 dark:text-red-400 text-sm mt-1">
+                Please fill out this field
+              </div>
+            )}
           </CardItem>
 
           <CardItem translateZ="150" className="w-full">
@@ -162,6 +189,11 @@ const ContactForm = () => {
               disabled={isSubmitting}
               className="w-full px-4 py-2 rounded-lg border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-800 text-neutral-800 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:border-transparent disabled:opacity-50"
             />
+            {fieldErrors.email && (
+              <div className="text-red-600 dark:text-red-400 text-sm mt-1">
+                Please fill out this field
+              </div>
+            )}
           </CardItem>
 
           <CardItem translateZ="150" className="w-full">
@@ -178,6 +210,11 @@ const ContactForm = () => {
               disabled={isSubmitting}
               className="w-full px-4 py-2 rounded-lg border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-800 text-neutral-800 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:border-transparent disabled:opacity-50"
             />
+            {fieldErrors.message && (
+              <div className="text-red-600 dark:text-red-400 text-sm mt-1">
+                Please fill out this field
+              </div>
+            )}
           </CardItem>
 
           {submitStatus === 'success' && (

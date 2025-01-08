@@ -69,6 +69,7 @@ const ThemeToggle: React.FC = () => {
 // };
   
 // Data
+
 const projects: Project[] = [
   {
     title: "Sona Lacehouse",

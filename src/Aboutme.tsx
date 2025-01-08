@@ -1,47 +1,41 @@
-import React from 'react';
+import React, { useState } from 'react';
 import DecayCard from './components/DecayCard';
 
 const AboutMe = () => {
-  const handleDownload = () => {
+  const [showError, setShowError] = useState(false);
+
+  const handleDownload = async (e) => {
     try {
-      // Use the correct path relative to your public directory
-      // Remove the '/public' prefix as it's not needed in production
-      const pdfUrl = '/public/assests/sasikumar.pdf';
-      
-      // First try to fetch the file to check if it exists
-      fetch(pdfUrl)
-        .then(response => {
-          if (!response.ok) {
-            throw new Error('PDF file not found');
-          }
-          return response.blob();
-        })
-        .then(blob => {
-          // Create URL for the blob
-          const url = window.URL.createObjectURL(blob);
-          const link = document.createElement('a');
-          link.href = url;
-          link.setAttribute('download', 'sasikumar.pdf');
-          document.body.appendChild(link);
-          link.click();
-          
-          // Cleanup
-          link.remove();
-          window.URL.revokeObjectURL(url);
-        })
-        .catch(error => {
-          console.error('Error downloading file:', error);
-          alert('Sorry, the PDF file is not available at the moment. Please try again later.');
-        });
+      const response = await fetch('/assets/sasikumar.pdf');
+      if (!response.ok) {
+        e.preventDefault();
+        setShowError(true);
+        setTimeout(() => setShowError(false), 3000);
+      }
     } catch (error) {
-      console.error('Error in download handler:', error);
-      alert('An error occurred while trying to download the file. Please try again later.');
+      e.preventDefault();
+      setShowError(true);
+      setTimeout(() => setShowError(false), 3000);
     }
   };
 
   return (
     <section id="about" className="min-h-screen bg-gray-100 dark:bg-slate-800 p-10 transition-colors duration-300 mt-10">
       <div className="max-w-6xl mx-auto">
+        {showError && (
+          <div className="fixed top-4 right-4 z-50 w-96 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded shadow-lg">
+            <div className="flex items-center">
+              <svg className="h-6 w-6 text-red-500 mr-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <div>
+                <div className="font-bold">Error</div>
+                <div className="text-sm">Resume download failed. Please try again later.</div>
+              </div>
+            </div>
+          </div>
+        )}
+
         <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-12 text-center">
           About Me
         </h1>
@@ -56,17 +50,19 @@ const AboutMe = () => {
           <div className="w-full md:w-1/2">
             <div className="space-y-6">
               <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
-                Who I am ?
+                Who I am?
               </h2>
-              <p className="text-lg text-gray-600 dark:text-gray-300">
+              <div className="text-lg text-gray-600 dark:text-gray-300">
                 I'm a passionate Frontend Developer with expertise in front-end
                 development, focused on creating visually appealing and functional
                 web applications. Skilled in HTML, CSS, JavaScript, and React.js, I enjoy
                 transforming ideas into engaging digital experiences.
-              </p>
+              </div>
               
               <div className="relative inline-block">
-                <button 
+                <a 
+                  href="/assets/sasikumar.pdf"
+                  download
                   onClick={handleDownload}
                   className="group relative w-[150px] h-[40px] cursor-pointer flex items-center border-2 border-[#323232] shadow-[4px_4px_#323232] bg-[#eee] rounded-lg overflow-hidden hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] transition-all duration-300"
                 >
@@ -84,7 +80,7 @@ const AboutMe = () => {
                       <path d="M31.436,34.063H3.564A3.318,3.318,0,0,1,.25,30.749V22.011a1.25,1.25,0,0,1,2.5,0v8.738a.815.815,0,0,0,.814.814H31.436a.815.815,0,0,0,.814-.814V22.011a1.25,1.25,0,1,1,2.5,0v8.738A3.318,3.318,0,0,1,31.436,34.063Z" />
                     </svg>
                   </span>
-                </button>
+                </a>
               </div>
             </div>
           </div>
