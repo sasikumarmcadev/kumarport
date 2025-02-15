@@ -6,7 +6,7 @@ const AboutMe = () => {
 
   const handleDownload = async (e) => {
     try {
-      const response = await fetch('/assets/sasikumar.pdf');
+      const response = await fetch('./assets/SasiResume (1).pdf');
       if (!response.ok) {
         e.preventDefault();
         setShowError(true);
@@ -20,7 +20,7 @@ const AboutMe = () => {
   };
 
   return (
-    <section id="about" className="min-h-screen bg-gray-100 dark:bg-slate-800 p-10 transition-colors duration-300 mt-10">
+    <section id="about" className=" bg-gray-100 dark:bg-slate-800 p-10 transition-colors duration-300 mt-10">
       <div className="max-w-6xl mx-auto">
       {showError && (
   <div className="fixed top-4 right-4 z-50 w-full max-w-[320px] sm:max-w-[384px] mx-4 sm:mx-0 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded shadow-lg">
