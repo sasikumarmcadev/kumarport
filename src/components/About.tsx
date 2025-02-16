@@ -4,11 +4,45 @@ import { Timeline } from "./Timeline";
 export function TimelineDemo() {
   const data = [
     {
+      title: "8/2024 - Present",
+      content: (
+        <div>   
+          <p className="text-neutral-800 dark:text-neutral-200 text-xl md:text-sm font-normal mb-8">
+            <a href="https://www.nextriadsolutions.com/" target="_blank" className="text-xl lg:text-2xl">Nextriad Solutions</a>
+          </p>
+          <h1 className="text-2xl lg:text-6xl"> Freelancing Front-End Developer </h1>
+          <h5 className="mt-6" >Leading front-end development for desktop and web applications using React.js and Node.js. Delivered  Shop Management System with focus on responsive design and performance optimization.</h5>
+          <div className="grid grid-cols-2 gap-4">
+            {/* <img
+              src="https://assets.aceternity.com/templates/startup-1.webp"
+              alt="startup template"
+              className="rounded-lg object-cover h-20 md:h-44 lg:h-60 w-full shadow-[0_0_24px_rgba(34,_42,_53,_0.06),_0_1px_1px_rgba(0,_0,_0,_0.05),_0_0_0_1px_rgba(34,_42,_53,_0.04),_0_0_4px_rgba(34,_42,_53,_0.08),_0_16px_68px_rgba(47,_48,_55,_0.05),_0_1px_0_rgba(255,_255,_255,_0.1)_inset]"
+            />
+            <img
+              src="https://assets.aceternity.com/templates/startup-2.webp"
+              alt="startup template"
+              className="rounded-lg object-cover h-20 md:h-44 lg:h-60 w-full shadow-[0_0_24px_rgba(34,_42,_53,_0.06),_0_1px_1px_rgba(0,_0,_0,_0.05),_0_0_0_1px_rgba(34,_42,_53,_0.04),_0_0_4px_rgba(34,_42,_53,_0.08),_0_16px_68px_rgba(47,_48,_55,_0.05),_0_1px_0_rgba(255,_255,_255,_0.1)_inset]"
+            />
+            <img
+              src="https://assets.aceternity.com/templates/startup-3.webp"
+              alt="startup template"
+              className="rounded-lg object-cover h-20 md:h-44 lg:h-60 w-full shadow-[0_0_24px_rgba(34,_42,_53,_0.06),_0_1px_1px_rgba(0,_0,_0,_0.05),_0_0_0_1px_rgba(34,_42,_53,_0.04),_0_0_4px_rgba(34,_42,_53,_0.08),_0_16px_68px_rgba(47,_48,_55,_0.05),_0_1px_0_rgba(255,_255,_255,_0.1)_inset]"
+            />
+            <img
+              src="https://assets.aceternity.com/templates/startup-4.webp"
+              alt="startup template"
+              className="rounded-lg object-cover h-20 md:h-44 lg:h-60 w-full shadow-[0_0_24px_rgba(34,_42,_53,_0.06),_0_1px_1px_rgba(0,_0,_0,_0.05),_0_0_0_1px_rgba(34,_42,_53,_0.04),_0_0_4px_rgba(34,_42,_53,_0.08),_0_16px_68px_rgba(47,_48,_55,_0.05),_0_1px_0_rgba(255,_255,_255,_0.1)_inset]"
+            /> */}
+          </div>
+        </div>
+      ),
+    },
+    {
       title: "2024 - 2026",
       content: (
         <div>   
           <p className="text-neutral-800 dark:text-neutral-200 text-xl md:text-sm font-normal mb-8">
-            <a href="" className="text-xl lg:text-2xl">Rathinam technical campus, Coimbatore</a>
+            <a href="https://rathinamtechnicalcampus.com/" target="_blank" className="text-xl lg:text-2xl">Rathinam technical campus, Coimbatore</a>
           </p>
           <h1 className="text-4xl lg:text-6xl"> Master of Computer Application </h1>
           <div className="grid grid-cols-2 gap-4">
@@ -42,10 +76,11 @@ export function TimelineDemo() {
         <div>
           <p className="text-neutral-800 dark:text-neutral-200 text-xs md:text-sm font-normal mb-8">
           <p className="text-neutral-800 dark:text-neutral-200 text-xl md:text-sm font-normal mb-8">
-            <a href="" className="text-xl lg:text-2xl">Sri S. Ramasamy Naidu Memorial College, Sattur</a>
+            <a href="https://srnmcollege.ac.in/" target="_blank" className="text-xl lg:text-2xl">Sri S. Ramasamy Naidu Memorial College, Sattur</a>
           </p>
           <h1 className="text-4xl lg:text-6xl"> Bachelor of Commerce in Computer Application </h1>
           </p>
+          
           {/* <p className="text-neutral-800 dark:text-neutral-200 text-xs md:text-sm font-normal mb-8">
             Lorem ipsum is for people who are too lazy to write copy. But we are
             not. Here are some more example of beautiful designs I built.

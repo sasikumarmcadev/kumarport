@@ -26,7 +26,7 @@ export const Timeline = ({
 
   return (
     (<div
-      className="w-full bg-white dark:bg-slate-800 font-sans md:px-12"
+      className="w-full bg-white dark:bg-slate-800 font-sans md:px-16"
       ref={containerRef}>
       <div className="max-w-7xl mx-auto mt-16 px-4 md:px-8 lg:px-10 flex justify-center">
         <h2 className="text-2xl md:text-4xl text-black dark:text-white max-w-4xl mt-8 font-bold lg:mt-14 lg:mb-[-195px]">
