@@ -93,17 +93,17 @@ const projects: Project[] = [
     githubLink: "https://github.com/yourusername/project3"
   },
   {
-    title: "Social Media Analytics",
-    description: "Advanced analytics dashboard for social media metrics",
-    image: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&auto=format&fit=crop&q=60",
-    demoLink: "https://example.com/demo4",
+    title: "Nextriad Soutions AI",
+    description: "Developed an AI-powered solution at Nextriad Solutions to enhance automation and decision-making efficiency.",
+    image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1739945478/Screenshot_2025-02-19_060300_ct4atr.png",
+    demoLink: "https://ai.nextriadsolutions.com/",
     githubLink: "https://github.com/yourusername/project4"
   },
   {
-    title: "AI Image Generator",
-    description: "Generate unique images using artificial intelligence",
-    image: "https://images.unsplash.com/photo-1547954575-855750c57bd3?w=800&auto=format&fit=crop&q=60",
-    demoLink: "https://example.com/demo5",
+    title: "Feedback Form Nextriad solution",
+    description: "Developed a client review system at Nextriad Solutions using React.js, Tailwind CSS, and Firebase to collect and manage customer feedback efficiently.",
+    image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1739945596/Annotation_2024-10-20_203558_vhvbwt.png",
+    demoLink: "https://feedback.nextriadsolutions.com/",
     githubLink: "https://github.com/yourusername/project5"
   }
 ];

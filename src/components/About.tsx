@@ -78,7 +78,7 @@ export function TimelineDemo() {
           <p className="text-neutral-800 dark:text-neutral-200 text-xl md:text-sm font-normal mb-8">
             <a href="https://srnmcollege.ac.in/" target="_blank" className="text-xl lg:text-2xl">Sri S. Ramasamy Naidu Memorial College, Sattur</a>
           </p>
-          <h1 className="text-4xl lg:text-6xl"> Bachelor of Commerce in Computer Application </h1>
+          <h1 className="text-4xl lg:text-6xl text-black"> Bachelor of Commerce in Computer Application </h1>
           </p>
           
           {/* <p className="text-neutral-800 dark:text-neutral-200 text-xs md:text-sm font-normal mb-8">
