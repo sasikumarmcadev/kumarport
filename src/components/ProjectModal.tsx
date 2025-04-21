@@ -1,5 +1,5 @@
 import React from "react";
-import { ExternalLink, Github, X } from "lucide-react";
+import { ExternalLink, X } from "lucide-react";
 
 type Project = {
   title: string;

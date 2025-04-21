@@ -1,5 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { useTheme } from "next-themes";
+import { useEffect, useRef, useState } from 'react';
 import {
   FaJsSquare,
   FaBootstrap,
@@ -11,14 +10,19 @@ import {
 } from "react-icons/fa";
 import { SiTailwindcss } from "react-icons/si";
 
-const TechScroll = () => {
-  const { theme } = useTheme();
-  const [scrollPosition, setScrollPosition] = useState(0);
-  const requestRef = useRef();
-  const previousTimeRef = useRef();
-  const autoScrollRef = useRef(0);
+// Define the Logo type
+interface Logo {
+  name: string;
+  Icon: React.ComponentType<{ className?: string }>;
+}
 
-  const row1Logos = [
+const TechScroll = () => {
+  const [scrollPosition, setScrollPosition] = useState<number>(0);
+  const requestRef = useRef<number | null>(null);
+  const previousTimeRef = useRef<number | undefined>(undefined);
+  const autoScrollRef = useRef<number>(0);
+
+  const row1Logos: Logo[] = [
     { name: "JavaScript", Icon: FaJsSquare },
     { name: "Bootstrap", Icon: FaBootstrap },
     { name: "Tailwind CSS", Icon: SiTailwindcss },
@@ -26,7 +30,7 @@ const TechScroll = () => {
     { name: "Linux", Icon: FaLinux },
   ];
 
-  const row2Logos = [
+  const row2Logos: Logo[] = [
     { name: "Tailwind CSS", Icon: SiTailwindcss },
     { name: "Linux", Icon: FaLinux },
     { name: "CSS3", Icon: FaCss3 },
@@ -34,7 +38,7 @@ const TechScroll = () => {
     { name: "GitHub", Icon: FaGithub },
   ];
 
-  const animate = time => {
+  const animate = (time: number) => {
     if (previousTimeRef.current !== undefined) {
       const targetScrollPosition = window.scrollY;
       const scrollDelta = (targetScrollPosition - scrollPosition) * 0.5;
@@ -51,10 +55,14 @@ const TechScroll = () => {
 
   useEffect(() => {
     requestRef.current = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(requestRef.current);
+    return () => {
+      if (requestRef.current) {
+        cancelAnimationFrame(requestRef.current);
+      }
+    };
   }, [scrollPosition]);
 
-  const ScrollingRow = ({ logos, reverse = false }) => {
+  const ScrollingRow = ({ logos, reverse = false }: { logos: Logo[]; reverse?: boolean }) => {
     const calculateTransform = () => {
       const baseSpeed = reverse ? -0.3 : 0.3;
       const scrollOffset = (scrollPosition + autoScrollRef.current) * baseSpeed;
@@ -69,7 +77,7 @@ const TechScroll = () => {
       return loopedOffset;
     };
 
-    const rowRef = useRef(null);
+    const rowRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
       const row = rowRef.current;
@@ -89,7 +97,7 @@ const TechScroll = () => {
     return (
       <div className="flex overflow-hidden py-2 w-full relative">
         <div className="absolute left-0 top-0 bottom-0 w-16 md:w-32 z-10">
-          <div className="w-full h-full bg-gradient-to-r from-gray-50/90 via-gray-50/70 to-transparent dark:from-gray-900/90 dark:via-gray-900/70" />
+          <div className="w-full h-full bg      bg-gradient-to-r from-gray-50/90 via-gray-50/70 to-transparent dark:from-gray-900/90 dark:via-gray-900/70" />
         </div>
         
         <div

@@ -1,9 +1,7 @@
-import React from 'react';
 import { useTheme } from 'next-themes';
-import { Moon, Sun } from 'lucide-react';
 
 const SkillsSection = () => {
-  const { theme, setTheme } = useTheme();
+  const { theme } = useTheme();
   const skills = [
     {
       name: 'HTML5',

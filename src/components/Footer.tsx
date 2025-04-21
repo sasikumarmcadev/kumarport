@@ -1,5 +1,4 @@
-import React from 'react';
-import { Github, Linkedin, Mail, Heart, CopyrightIcon } from 'lucide-react';
+import { Github, Linkedin, Mail } from 'lucide-react';
 
 const Footer = () => {
   const scrollToSection = (id: string) => {

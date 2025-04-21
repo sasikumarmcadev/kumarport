@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ThemeProvider } from 'next-themes';
-import { Github, Linkedin, Mail, Moon, Sun } from 'lucide-react';
+import { Moon, Sun } from 'lucide-react';
 import ProjectsContainer from './components/ProjectsContainer';
 import ContactForm from './components/ContactForm';
 import Footer from './components/Footer';
@@ -71,27 +71,7 @@ const ThemeToggle: React.FC = () => {
 // Data
 
 const projects: Project[] = [
-  {
-    title: "Sona Lacehouse",
-    description: "Sona lacehouse online store built with React ",
-    image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1735041282/Project_1_c2b3oe.png",
-    demoLink: "https://sonalacehouse-sivakasi.vercel.app/",
-    githubLink: "https://github.com/yourusername/project1"
-  },
-  {
-    title: "Vinayaga Crakers",
-    description: "Vinayaga Crackers online shop front-end design built with reactjs",
-    image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1735041300/Project_2_haqnin.png",
-    demoLink: "https://vinayagacrackers.vercel.app/",
-    githubLink: "https://github.com/yourusername/project2"
-  },
-  {
-    title: "Walmart clone App",
-    description: "Walmart clone app front-end design with reactjs",
-    image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1735041311/Project_3_bwywkd.png",
-    demoLink: "https://walmart-clone-responsive.vercel.app/",
-    githubLink: "https://github.com/yourusername/project3"
-  },
+  
   {
     title: "Nextriad Soutions AI",
     description: "Developed an AI-powered solution at Nextriad Solutions to enhance automation and decision-making efficiency.",
@@ -105,6 +85,34 @@ const projects: Project[] = [
     image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1739945596/Annotation_2024-10-20_203558_vhvbwt.png",
     demoLink: "https://feedback.nextriadsolutions.com/",
     githubLink: "https://github.com/yourusername/project5"
+  },
+  {
+    title: "Wepromoters Digital marketing",
+    description: "Digital marketing website using React.js, Tailwind CSS",
+    image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1745216653/Screenshot_2025-04-21_112217_qhpb9l.png",
+    demoLink: "https://wepromoterskvp.vercel.app/",
+    githubLink: "https://github.com/yourusername/project5"
+  },
+  {
+    title: "Vinayaga Crakers",
+    description: "Vinayaga Crackers online shop front-end design built with reactjs",
+    image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1735041300/Project_2_haqnin.png",
+    demoLink: "https://vinayagacrackers.vercel.app/",
+    githubLink: "https://github.com/yourusername/project2"
+  },
+  {
+    title: "Sona Lacehouse",
+    description: "Sona lacehouse online store built with React ",
+    image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1735041282/Project_1_c2b3oe.png",
+    demoLink: "https://sonalacehouse-sivakasi.vercel.app/",
+    githubLink: "https://github.com/yourusername/project1"
+  },
+  {
+    title: "Walmart clone App",
+    description: "Walmart clone app front-end design with reactjs",
+    image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1735041311/Project_3_bwywkd.png",
+    demoLink: "https://walmart-clone-responsive.vercel.app/",
+    githubLink: "https://github.com/yourusername/project3"
   }
 ];
 
