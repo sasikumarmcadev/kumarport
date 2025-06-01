@@ -5,15 +5,58 @@ const AboutMe = () => {
   const [showError, setShowError] = useState(false);
 
   const handleDownload = async (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    
     try {
-      const response = await fetch('./assets/SasiResume (1).pdf');
-      if (!response.ok) {
-        e.preventDefault();
-        setShowError(true);
-        setTimeout(() => setShowError(false), 3000);
+      // Try multiple possible paths for the resume
+      const possiblePaths = [
+        './assets/sasikumar.pdf',
+        '/assets/sasikumar.pdf',
+        './assets/SasiResume (1).pdf',
+        '/assets/SasiResume (1).pdf',
+        './public/assets/sasikumar.pdf',
+        '/public/assets/sasikumar.pdf'
+      ];
+
+      let response = null;
+      let workingPath = null;
+
+      // Try each path until we find one that works
+      for (const path of possiblePaths) {
+        try {
+          response = await fetch(path);
+          if (response.ok) {
+            workingPath = path;
+            break;
+          }
+        } catch (err) {
+          continue;
+        }
       }
+
+      if (!response || !response.ok || !workingPath) {
+        throw new Error('Resume file not found');
+      }
+
+      // Get the file as a blob
+      const blob = await response.blob();
+      
+      // Create a download link
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'Sasikumar_Resume.pdf';
+      
+      // Trigger download
+      document.body.appendChild(link);
+      link.click();
+      
+      // Cleanup
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+      
     } catch (error) {
-      e.preventDefault();
+      console.error('Download error:', error);
       setShowError(true);
       setTimeout(() => setShowError(false), 3000);
     }
@@ -61,8 +104,7 @@ const AboutMe = () => {
               
               <div className="relative inline-block">
                 <a 
-                  href="/assets/sasikumar.pdf"
-                  download
+                  href="#"
                   onClick={handleDownload}
                   className="group relative w-[150px] h-[40px] cursor-pointer flex items-center border-2 border-[#323232] shadow-[4px_4px_#323232] bg-[#eee] rounded-lg overflow-hidden hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] transition-all duration-300"
                 >
