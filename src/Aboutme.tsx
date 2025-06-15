@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import DecayCard from './components/DecayCard';
 
 const AboutMe = () => {

@@ -8,7 +8,7 @@ import {
   FaLinux,
   FaCss3,
 } from "react-icons/fa";
-import { SiTailwindcss } from "react-icons/si";
+import { SiNextdotjs, SiTailwindcss, SiTypescript } from "react-icons/si";
 
 // Define the Logo type
 interface Logo {
@@ -28,6 +28,7 @@ const TechScroll = () => {
     { name: "Tailwind CSS", Icon: SiTailwindcss },
     { name: "Reactjs", Icon: FaReact },
     { name: "Linux", Icon: FaLinux },
+    { name: "Typescript", Icon: SiTypescript },
   ];
 
   const row2Logos: Logo[] = [
@@ -36,6 +37,7 @@ const TechScroll = () => {
     { name: "CSS3", Icon: FaCss3 },
     { name: "HTML5", Icon: FaHtml5 },
     { name: "GitHub", Icon: FaGithub },
+    { name: "Next.Js", Icon: SiNextdotjs },
   ];
 
   const animate = (time: number) => {

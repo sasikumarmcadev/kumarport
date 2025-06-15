@@ -70,7 +70,7 @@ const Navbar: React.FC = () => {
     <nav className="fixed w-full bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm z-50 lg:px-10">
       <div className="container mx-auto px-6 py-4">
         <div className="flex justify-between items-center">
-          <h1 className="text-2xl font-bold text-gray-800 dark:text-white">Sasi .</h1>
+          <h1 className="text-2xl font-bold text-gray-800 dark:text-white"><a href="#">Sasi</a> .</h1>
           
           <div className="hidden md:flex items-center gap-8">
             {navItems.map((item) => (
