@@ -3,19 +3,26 @@ import { gsap } from "gsap";
 
 import './DecayCard.css';
 
-const DecayCard = ({ width = 600, height = 600, image = 'https://images.unsplash.com/photo-1722784531767-82dcea9be179?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHwyNDN8fHxlbnwwfHx8fHw%3D', children }) => {
-  const svgRef = useRef(null);
-  const displacementMapRef = useRef(null);
+interface DecayCardProps {
+  width?: number;
+  height?: number;
+  image?: string;
+  children?: React.ReactNode;
+}
+
+const DecayCard = ({ width = 600, height = 600, image = 'https://images.unsplash.com/photo-1722784531767-82dcea9be179?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHwyNDN8fHxlbnwwfHx8fHw%3D', children }: DecayCardProps) => {
+  const svgRef = useRef<HTMLDivElement>(null);
+  const displacementMapRef = useRef<SVGFEDisplacementMapElement>(null);
   const cursor = useRef({ x: window.innerWidth / 2, y: window.innerHeight / 2 });
   const cachedCursor = useRef({ ...cursor.current });
   const winsize = useRef({ width: window.innerWidth, height: window.innerHeight });
 
   useEffect(() => {
-    const lerp = (a, b, n) => (1 - n) * a + n * b;
+    const lerp = (a: number, b: number, n: number) => (1 - n) * a + n * b;
 
-    const map = (x, a, b, c, d) => (x - a) * (d - c) / (b - a) + c;
+    const map = (x: number, a: number, b: number, c: number, d: number) => (x - a) * (d - c) / (b - a) + c;
 
-    const distance = (x1, x2, y1, y2) => {
+    const distance = (x1: number, x2: number, y1: number, y2: number) => {
       const a = x1 - x2;
       const b = y1 - y2;
       return Math.hypot(a, b);
@@ -25,7 +32,7 @@ const DecayCard = ({ width = 600, height = 600, image = 'https://images.unsplash
       winsize.current = { width: window.innerWidth, height: window.innerHeight };
     };
 
-    const handleMouseMove = (ev) => {
+    const handleMouseMove = (ev: MouseEvent) => {
       cursor.current = { x: ev.clientX, y: ev.clientY };
     };
 
