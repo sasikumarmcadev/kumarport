@@ -6,11 +6,11 @@ export function TimelineDemo() {
       title: "8/2024 - Present",
       content: (
         <div>   
-          <p className="text-neutral-800 dark:text-neutral-200 text-xl md:text-sm font-normal mb-8">
-            <a href="https://www.nextriadsolutions.com/" target="_blank" className="text-xl lg:text-2xl">Nextriad Solutions</a>
+          <p className="text-black dark:text-white text-xl md:text-sm font-normal mb-8">
+            <a href="https://www.nextriadsolutions.com/" target="_blank" className="text-xl lg:text-2xl text-black dark:text-white">Nextriad Solutions</a>
           </p>
-          <h1 className="text-2xl lg:text-6xl"> Freelancing Front-End Developer </h1>
-          <h5 className="mt-6" >Leading front-end development for desktop and web applications using React.js and Node.js. Delivered  Shop Management System with focus on responsive design and performance optimization.</h5>
+          <h1 className="text-2xl lg:text-6xl text-black dark:text-white"> Freelancing Front-End Developer </h1>
+          <h5 className="mt-6 text-black dark:text-white" >Leading front-end development for desktop and web applications using React.js and Node.js. Delivered  Shop Management System with focus on responsive design and performance optimization.</h5>
           <div className="grid grid-cols-2 gap-4">
             {/* <img
               src="https://assets.aceternity.com/templates/startup-1.webp"
@@ -40,10 +40,10 @@ export function TimelineDemo() {
       title: "2024 - 2026",
       content: (
         <div>   
-          <p className="text-neutral-800 dark:text-neutral-200 text-xl md:text-sm font-normal mb-8">
-            <a href="https://rathinamtechnicalcampus.com/" target="_blank" className="text-xl lg:text-2xl">Rathinam technical campus, Coimbatore</a>
+          <p className="text-black dark:text-white text-xl md:text-sm font-normal mb-8">
+            <a href="https://rathinamtechnicalcampus.com/" target="_blank" className="text-xl lg:text-2xl text-black dark:text-white">Rathinam technical campus, Coimbatore</a>
           </p>
-          <h1 className="text-4xl lg:text-6xl"> Master of Computer Application </h1>
+          <h1 className="text-4xl lg:text-6xl text-black dark:text-white"> Master of Computer Application </h1>
           <div className="grid grid-cols-2 gap-4">
             {/* <img
               src="https://assets.aceternity.com/templates/startup-1.webp"
@@ -73,11 +73,11 @@ export function TimelineDemo() {
       title: "2021 - 2024",
       content: (
         <div>
-          <p className="text-neutral-800 dark:text-neutral-200 text-xs md:text-sm font-normal mb-8">
-          <p className="text-neutral-800 dark:text-neutral-200 text-xl md:text-sm font-normal mb-8">
-            <a href="https://srnmcollege.ac.in/" target="_blank" className="text-xl lg:text-2xl">Sri S. Ramasamy Naidu Memorial College, Sattur</a>
+          <p className="text-black dark:text-white text-xs md:text-sm font-normal mb-8">
+          <p className="text-black dark:text-white text-xl md:text-sm font-normal mb-8">
+            <a href="https://srnmcollege.ac.in/" target="_blank" className="text-xl lg:text-2xl text-black dark:text-white">Sri S. Ramasamy Naidu Memorial College, Sattur</a>
           </p>
-          <h1 className="text-4xl lg:text-6xl"> Bachelor of Commerce in Computer Application </h1>
+          <h1 className="text-4xl lg:text-6xl text-black dark:text-white"> Bachelor of Commerce in Computer Application </h1>
           </p>
           
           {/* <p className="text-neutral-800 dark:text-neutral-200 text-xs md:text-sm font-normal mb-8">

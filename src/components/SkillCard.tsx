@@ -1,7 +1,66 @@
-import { useTheme } from 'next-themes';
+import { useEffect, useState } from 'react';
 
 const SkillsSection = () => {
-  const { theme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+  const [isDarkMode, setIsDarkMode] = useState(false);
+
+  // Ensure component is mounted to avoid hydration issues
+  useEffect(() => {
+    setMounted(true);
+    
+    // Check for initial theme from localStorage or system preference
+    const savedTheme = localStorage.getItem('theme');
+    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    const initialTheme = savedTheme || systemTheme;
+    setIsDarkMode(initialTheme === 'dark');
+
+    // Listen for theme changes from localStorage (navbar changes)
+    const handleStorageChange = (e: StorageEvent) => {
+      if (e.key === 'theme') {
+        setIsDarkMode(e.newValue === 'dark');
+      }
+    };
+
+    // Listen for theme changes in the same tab
+    const handleThemeChange = () => {
+      const currentTheme = localStorage.getItem('theme');
+      setIsDarkMode(currentTheme === 'dark');
+    };
+
+    // Listen for DOM class changes (when navbar toggles theme)
+    const handleDOMChange = () => {
+      const isDark = document.documentElement.classList.contains('dark');
+      setIsDarkMode(isDark);
+    };
+
+    // Set up observers
+    window.addEventListener('storage', handleStorageChange);
+    window.addEventListener('themeChange', handleThemeChange);
+    
+    // Observe DOM changes for dark class
+    const observer = new MutationObserver(handleDOMChange);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class']
+    });
+
+    // Check every 100ms for theme changes (fallback)
+    const interval = setInterval(() => {
+      const currentTheme = localStorage.getItem('theme');
+      const isDark = currentTheme === 'dark';
+      if (isDark !== isDarkMode) {
+        setIsDarkMode(isDark);
+      }
+    }, 100);
+
+    return () => {
+      window.removeEventListener('storage', handleStorageChange);
+      window.removeEventListener('themeChange', handleThemeChange);
+      observer.disconnect();
+      clearInterval(interval);
+    };
+  }, [isDarkMode]);
+
   const skills = [
     {
       name: 'HTML5',
@@ -35,10 +94,6 @@ const SkillsSection = () => {
       name: 'Next.js',
       image: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg'
     },
-    // {
-    //   name: 'Material UI',
-    //   image: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/materialui/materialui-original.svg'
-    // },
     {
       name: 'Linux',
       image: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg'
@@ -49,10 +104,39 @@ const SkillsSection = () => {
     }
   ];
 
+  // Render placeholder during SSR to prevent hydration mismatch
+  if (!mounted) {
+    return (
+      <div className="bg-gray-100 p-8 relative">
+        <h2 className="text-gray-900 text-4xl font-bold mb-12 text-center">
+          Skills
+        </h2>
+        <div className="flex justify-center items-center gap-8 flex-wrap">
+          {skills.map((skill) => (
+            <div
+              key={skill.name}
+              className="flex flex-col items-center gap-2 transition-transform hover:scale-110"
+            >
+              <div className="w-16 h-16 flex items-center justify-center">
+                <img 
+                  src={skill.image} 
+                  alt={`${skill.name} logo`}
+                  className="w-12 h-12"
+                />
+              </div>
+              <span className="text-gray-900 text-lg">
+                {skill.name}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div className={`${theme === 'dark' ? 'bg-gray-900' : 'bg-gray-100'} p-8 relative`}>
-      
-      <h2 className={`${theme === 'dark' ? 'text-white' : 'text-gray-900'} text-4xl font-bold mb-12 text-center`}>
+    <div className={`${isDarkMode ? 'bg-gray-900' : 'bg-gray-100'} p-8 relative transition-colors duration-300`}>
+      <h2 className={`${isDarkMode ? 'text-white' : 'text-gray-900'} text-4xl font-bold mb-12 text-center transition-colors duration-300`}>
         Skills
       </h2>
       
@@ -62,12 +146,19 @@ const SkillsSection = () => {
             key={skill.name}
             className="flex flex-col items-center gap-2 transition-transform hover:scale-110"
           >
-            <img 
-              src={skill.image} 
-              alt={`${skill.name} logo`}
-              className="w-16 h-16"
-            />
-            <span className={`${theme === 'dark' ? 'text-white' : 'text-gray-900'} text-lg`}>
+            <div className="w-16 h-16 flex items-center justify-center">
+              <img 
+                src={skill.image} 
+                alt={`${skill.name} logo`}
+                className="w-12 h-12 transition-all duration-300"
+                style={{
+                  filter: isDarkMode && !(skill.name === 'Next.js' || skill.name === 'C' || skill.name === 'Linux') 
+                    ? 'brightness(1.2)' 
+                    : 'none'
+                }}
+              />
+            </div>
+            <span className={`${isDarkMode ? 'text-white' : 'text-gray-900'} text-lg transition-colors duration-300`}>
               {skill.name}
             </span>
           </div>
