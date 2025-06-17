@@ -51,7 +51,7 @@ const Footer = () => {
             <ul className="space-y-2 text-gray-600 dark:text-gray-300">
               <li><a href="mailto:sasi93602075@gmail.com" target="_blank">sasi93602075@gmail.com</a></li>
               <li>+91 93602 07567</li>
-              <li>Kovilpatti</li>
+              <li>Coimbatore</li>
             </ul>
           </div>
         </div>

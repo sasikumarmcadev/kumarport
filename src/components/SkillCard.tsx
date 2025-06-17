@@ -63,22 +63,6 @@ const SkillsSection = () => {
 
   const skills = [
     {
-      name: 'HTML5',
-      image: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg'
-    },
-    {
-      name: 'CSS3',
-      image: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg'
-    },
-    {
-      name: 'Tailwind',
-      image: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg'
-    },
-    {
-      name: 'Bootstrap',
-      image: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg'
-    },
-    {
       name: 'JavaScript',
       image: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg'
     },
@@ -93,6 +77,22 @@ const SkillsSection = () => {
     {
       name: 'Next.js',
       image: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg'
+    },
+    {
+      name: 'HTML5',
+      image: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg'
+    },
+    {
+      name: 'CSS3',
+      image: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg'
+    },
+    {
+      name: 'Tailwind',
+      image: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg'
+    },
+    {
+      name: 'Bootstrap',
+      image: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg'
     },
     {
       name: 'Linux',
