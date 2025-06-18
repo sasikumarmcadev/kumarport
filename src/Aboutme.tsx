@@ -4,7 +4,7 @@ import DecayCard from './components/DecayCard';
 const AboutMe = () => {
   const handleDownload = () => {
     // Redirect to the Google Drive resume link
-    window.open('https://drive.google.com/file/d/113beyEAQtlsIv4f8xQaXEt56vU3OcaYb/view', '_blank');
+    window.open('https://drive.google.com/file/d/1BGLVCgRoMQgRxlNvf3XLZksauKlb6bO7/view', '_blank');
   };
 
   return (
