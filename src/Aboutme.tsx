@@ -1,10 +1,20 @@
 import DecayCard from './components/DecayCard';
 
-
 const AboutMe = () => {
   const handleDownload = () => {
-    // Redirect to the Google Drive resume link
-    window.open('https://drive.google.com/file/d/1BGLVCgRoMQgRxlNvf3XLZksauKlb6bO7/view', '_blank');
+    // Direct download link for the PDF
+    const downloadUrl = './assets/SasiResume.pdf';
+    
+    // Create a temporary anchor element
+    const link = document.createElement('a');
+    link.href = downloadUrl;
+    link.download = 'resume.pdf'; // Default filename for the download
+    link.target = '_blank';
+    
+    // Append to body, click, and remove
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   };
 
   return (
@@ -37,14 +47,12 @@ const AboutMe = () => {
               </div>
               
               <div className="relative inline-block">
-                
                 <button 
                   onClick={handleDownload}
                   className="group relative w-[150px] h-[40px] cursor-pointer flex items-center border-2 border-[#323232] shadow-[4px_4px_#323232] bg-[#eee] rounded-lg overflow-hidden hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] transition-all duration-300"
                   type="button"
                   aria-label="Download resume"
                 >
-                  
                   <span className="transform translate-x-[22px] text-[#323232] font-semibold transition-all duration-300 group-hover:text-transparent">
                     Resume
                   </span>
@@ -61,7 +69,6 @@ const AboutMe = () => {
                     </svg>
                   </span>
                 </button>
-                
               </div>
             </div>
           </div>
