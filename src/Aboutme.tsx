@@ -1,7 +1,60 @@
+import { useEffect, useRef, useState } from 'react';
 import DecayCard from './components/DecayCard';
 
-
 const AboutMe = () => {
+  const [isVisible, setIsVisible] = useState({
+    title: false,
+    card: false,
+    content: false,
+    button: false
+  });
+
+  const titleRef = useRef(null);
+  const cardRef = useRef(null);
+  const contentRef = useRef(null);
+  const buttonRef = useRef(null);
+
+  useEffect(() => {
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const targetId = entry.target.dataset.animateId;
+          setIsVisible(prev => ({
+            ...prev,
+            [targetId]: true
+          }));
+        }
+      });
+    }, observerOptions);
+
+    const refs = [
+      { ref: titleRef, id: 'title' },
+      { ref: cardRef, id: 'card' },
+      { ref: contentRef, id: 'content' },
+      { ref: buttonRef, id: 'button' }
+    ];
+
+    refs.forEach(({ ref, id }) => {
+      if (ref.current) {
+        ref.current.dataset.animateId = id;
+        observer.observe(ref.current);
+      }
+    });
+
+    return () => {
+      refs.forEach(({ ref }) => {
+        if (ref.current) {
+          observer.unobserve(ref.current);
+        }
+      });
+    };
+  }, []);
+
   const handleDownload = () => {
     // Redirect to the Google Drive resume link
     window.open('https://drive.google.com/file/d/1BGLVCgRoMQgRxlNvf3XLZksauKlb6bO7/view', '_blank');
@@ -13,18 +66,39 @@ const AboutMe = () => {
       className="bg-gray-100 dark:bg-slate-800 p-10 transition-colors duration-300 mt-10"
     >
       <div className="max-w-6xl mx-auto">
-        <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-12 text-center">
+        <h1 
+          ref={titleRef}
+          className={`text-4xl font-bold text-gray-900 dark:text-white mb-12 text-center transition-all duration-1000 ease-out ${
+            isVisible.title 
+              ? 'opacity-100 transform translate-y-0' 
+              : 'opacity-0 transform translate-y-8'
+          }`}
+        >
           About Me
         </h1>
         
         <div className="flex flex-col md:flex-row items-center gap-12">
-          <div className="w-full md:w-1/2 relative">
+          <div 
+            ref={cardRef}
+            className={`w-full md:w-1/2 relative transition-all duration-1000 ease-out delay-200 ${
+              isVisible.card 
+                ? 'opacity-100 transform translate-x-0' 
+                : 'opacity-0 transform -translate-x-12'
+            }`}
+          >
             <DecayCard width={200} height={300} image="/assets/profile.jpg">
               <h2>The<br/>Open Sea</h2>
             </DecayCard>
           </div>
 
-          <div className="w-full md:w-1/2">
+          <div 
+            ref={contentRef}
+            className={`w-full md:w-1/2 transition-all duration-1000 ease-out delay-400 ${
+              isVisible.content 
+                ? 'opacity-100 transform translate-x-0' 
+                : 'opacity-0 transform translate-x-12'
+            }`}
+          >
             <div className="space-y-6">
               <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
                 Who I am?
@@ -36,15 +110,20 @@ const AboutMe = () => {
                 transforming ideas into engaging digital experiences.
               </div>
               
-              <div className="relative inline-block">
-                
+              <div 
+                ref={buttonRef}
+                className={`relative inline-block transition-all duration-1000 ease-out delay-600 ${
+                  isVisible.button 
+                    ? 'opacity-100 transform translate-y-0 scale-100' 
+                    : 'opacity-0 transform translate-y-4 scale-95'
+                }`}
+              >
                 <button 
                   onClick={handleDownload}
                   className="group relative w-[150px] h-[40px] cursor-pointer flex items-center border-2 border-[#323232] shadow-[4px_4px_#323232] bg-[#eee] rounded-lg overflow-hidden hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] transition-all duration-300"
                   type="button"
                   aria-label="Download resume"
                 >
-                  
                   <span className="transform translate-x-[22px] text-[#323232] font-semibold transition-all duration-300 group-hover:text-transparent">
                     Resume
                   </span>
@@ -61,7 +140,6 @@ const AboutMe = () => {
                     </svg>
                   </span>
                 </button>
-                
               </div>
             </div>
           </div>

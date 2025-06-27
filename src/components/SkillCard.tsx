@@ -1,8 +1,63 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 
 const SkillsSection = () => {
   const [mounted, setMounted] = useState(false);
   const [isDarkMode, setIsDarkMode] = useState(false);
+  const [isVisible, setIsVisible] = useState({
+    title: false,
+    languages: false,
+    frontend: false,
+    tools: false
+  });
+
+  const titleRef = useRef(null);
+  const languagesRef = useRef(null);
+  const frontendRef = useRef(null);
+  const toolsRef = useRef(null);
+
+  // Scroll animation setup
+  useEffect(() => {
+    if (!mounted) return;
+
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const targetId = entry.target.dataset.animateId;
+          setIsVisible(prev => ({
+            ...prev,
+            [targetId]: true
+          }));
+        }
+      });
+    }, observerOptions);
+
+    const refs = [
+      { ref: titleRef, id: 'title' },
+      { ref: languagesRef, id: 'languages' },
+      { ref: frontendRef, id: 'frontend' },
+      { ref: toolsRef, id: 'tools' }
+    ];
+
+    refs.forEach(({ ref, id }) => {
+      if (ref.current) {
+        ref.current.dataset.animateId = id;
+        observer.observe(ref.current);
+      }
+    });
+
+    return () => {
+      refs.forEach(({ ref }) => {
+        if (ref.current) {
+          observer.unobserve(ref.current);
+        }
+      });
+    };
+  }, [mounted]);
 
   // Ensure component is mounted to avoid hydration issues
   useEffect(() => {
@@ -173,42 +228,84 @@ const SkillsSection = () => {
 
   return (
     <div className={`${isDarkMode ? 'bg-gray-900' : 'bg-gray-100'} p-4 sm:p-6 lg:p-8 relative transition-colors duration-300`}>
-      <h2 className={`${isDarkMode ? 'text-white' : 'text-gray-900'} text-2xl sm:text-3xl lg:text-4xl font-bold mb-8 sm:mb-10 lg:mb-12 text-center transition-colors duration-300`}>
+      <h2 
+        ref={titleRef}
+        className={`${isDarkMode ? 'text-white' : 'text-gray-900'} text-2xl sm:text-3xl lg:text-4xl font-bold mb-8 sm:mb-10 lg:mb-12 text-center transition-all duration-1000 ease-out ${
+          isVisible.title 
+            ? 'opacity-100 transform translate-y-0' 
+            : 'opacity-0 transform translate-y-8'
+        }`}
+      >
         Skills
       </h2>
       
       <div className="space-y-8 sm:space-y-10 lg:space-y-0 lg:grid lg:grid-cols-3 lg:gap-8 xl:gap-12">
-        {skillGroups.map((group, index) => (
-          <div key={group.title} className="text-center">
-            <h3 className={`${isDarkMode ? 'text-white' : 'text-gray-900'} text-xl sm:text-2xl font-semibold mb-4 sm:mb-6 transition-colors duration-300`}>
-              {group.title}
-            </h3>
-            <div className="flex justify-center items-center gap-4 sm:gap-6 lg:gap-4 xl:gap-6 flex-wrap">
-              {group.skills.map((skill) => (
-                <div
-                  key={skill.name}
-                  className="flex flex-col items-center gap-2 transition-transform hover:scale-110"
-                >
-                  <div className="w-12 h-12 sm:w-14 sm:h-14 lg:w-14 lg:h-14 xl:w-16 xl:h-16 flex items-center justify-center">
-                    <img 
-                      src={skill.image} 
-                      alt={`${skill.name} logo`}
-                      className="w-10 h-10 sm:w-11 sm:h-11 lg:w-11 lg:h-11 xl:w-12 xl:h-12 transition-all duration-300"
-                      style={{
-                        filter: isDarkMode && !(skill.name === 'C' || skill.name === 'GitHub' || skill.name === 'Next.js' || skill.name === 'Linux') 
-                          ? 'brightness(1.2)' 
-                          : 'none'
-                      }}
-                    />
+        {skillGroups.map((group, index) => {
+          const refMap = {
+            0: languagesRef,
+            1: frontendRef,
+            2: toolsRef
+          };
+          const visibilityMap = {
+            0: 'languages',
+            1: 'frontend',
+            2: 'tools'
+          };
+          const delayMap = {
+            0: 'delay-200',
+            1: 'delay-400', 
+            2: 'delay-600'
+          };
+
+          return (
+            <div 
+              key={group.title} 
+              ref={refMap[index]}
+              className={`text-center transition-all duration-1000 ease-out ${delayMap[index]} ${
+                isVisible[visibilityMap[index]]
+                  ? 'opacity-100 transform translate-y-0' 
+                  : 'opacity-0 transform translate-y-12'
+              }`}
+            >
+              <h3 className={`${isDarkMode ? 'text-white' : 'text-gray-900'} text-xl sm:text-2xl font-semibold mb-4 sm:mb-6 transition-colors duration-300`}>
+                {group.title}
+              </h3>
+              <div className="flex justify-center items-center gap-4 sm:gap-6 lg:gap-4 xl:gap-6 flex-wrap">
+                {group.skills.map((skill, skillIndex) => (
+                  <div
+                    key={skill.name}
+                    className={`flex flex-col items-center gap-2 transition-all duration-700 ease-out hover:scale-110 ${
+                      isVisible[visibilityMap[index]]
+                        ? 'opacity-100 transform translate-y-0' 
+                        : 'opacity-0 transform translate-y-4'
+                    }`}
+                    style={{
+                      transitionDelay: isVisible[visibilityMap[index]] 
+                        ? `${(index * 200) + (skillIndex * 100) + 400}ms` 
+                        : '0ms'
+                    }}
+                  >
+                    <div className="w-12 h-12 sm:w-14 sm:h-14 lg:w-14 lg:h-14 xl:w-16 xl:h-16 flex items-center justify-center">
+                      <img 
+                        src={skill.image} 
+                        alt={`${skill.name} logo`}
+                        className="w-10 h-10 sm:w-11 sm:h-11 lg:w-11 lg:h-11 xl:w-12 xl:h-12 transition-all duration-300"
+                        style={{
+                          filter: isDarkMode && !(skill.name === 'C' || skill.name === 'GitHub' || skill.name === 'Next.js' || skill.name === 'Linux') 
+                            ? 'brightness(1.2)' 
+                            : 'none'
+                        }}
+                      />
+                    </div>
+                    <span className={`${isDarkMode ? 'text-white' : 'text-gray-900'} text-sm sm:text-base lg:text-sm xl:text-base transition-colors duration-300`}>
+                      {skill.name}
+                    </span>
                   </div>
-                  <span className={`${isDarkMode ? 'text-white' : 'text-gray-900'} text-sm sm:text-base lg:text-sm xl:text-base transition-colors duration-300`}>
-                    {skill.name}
-                  </span>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );
