@@ -12,7 +12,6 @@ import Navbar from './components/Navbar';
 import Homebar from './components/Home';
 import TimelineDemo from './components/About';
 import AboutMe from './Aboutme';
-
 // Components and Interfaces
 interface Project {
   title: string;
@@ -51,6 +50,13 @@ const projects: Project[] = [
     image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1735041300/Project_2_haqnin.png",
     demoLink: "https://vinayagacrackers.vercel.app/",
     githubLink: "https://github.com/yourusername/project2"
+  },
+  {
+    title: "Translator app",
+    description: "Developed a real-time Translator App using React Native and Groq Cloud for ultra-fast AI model inference. Supports instant translation between multiple languages with a clean, mobile-friendly UI.Integrated speech input and output for seamless voice-based communication.",
+    image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1753712386/Screenshot_2025-07-28_194918_gcyed0.png",
+    demoLink: "https://translate-app-rn.vercel.app/",
+    githubLink: "https://github.com/yourusername/project4"
   },
   {
     title: "Sona Lacehouse",

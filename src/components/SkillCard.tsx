@@ -1,25 +1,42 @@
 import { useEffect, useState, useRef } from 'react';
 
+interface Skill {
+  name: string;
+  image: string;
+}
+
+interface SkillGroup {
+  title: string;
+  skills: Skill[];
+}
+
+interface IsVisible {
+  title: boolean;
+  languages: boolean;
+  frontend: boolean;
+  tools: boolean;
+}
+
 const SkillsSection = () => {
-  const [mounted, setMounted] = useState(false);
-  const [isDarkMode, setIsDarkMode] = useState(false);
-  const [isVisible, setIsVisible] = useState({
+  const [mounted, setMounted] = useState<boolean>(false);
+  const [isDarkMode, setIsDarkMode] = useState<boolean>(false);
+  const [isVisible, setIsVisible] = useState<IsVisible>({
     title: false,
     languages: false,
     frontend: false,
     tools: false
   });
 
-  const titleRef = useRef(null);
-  const languagesRef = useRef(null);
-  const frontendRef = useRef(null);
-  const toolsRef = useRef(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const languagesRef = useRef<HTMLDivElement>(null);
+  const frontendRef = useRef<HTMLDivElement>(null);
+  const toolsRef = useRef<HTMLDivElement>(null);
 
   // Scroll animation setup
   useEffect(() => {
     if (!mounted) return;
 
-    const observerOptions = {
+    const observerOptions: IntersectionObserverInit = {
       threshold: 0.1,
       rootMargin: '0px 0px -50px 0px'
     };
@@ -27,26 +44,30 @@ const SkillsSection = () => {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          const targetId = entry.target.dataset.animateId;
-          setIsVisible(prev => ({
-            ...prev,
-            [targetId]: true
-          }));
+          const targetElement = entry.target as HTMLElement;
+          const targetId = targetElement.dataset.animateId as keyof IsVisible;
+          if (targetId) {
+            setIsVisible(prev => ({
+              ...prev,
+              [targetId]: true
+            }));
+          }
         }
       });
     }, observerOptions);
 
     const refs = [
-      { ref: titleRef, id: 'title' },
-      { ref: languagesRef, id: 'languages' },
-      { ref: frontendRef, id: 'frontend' },
-      { ref: toolsRef, id: 'tools' }
+      { ref: titleRef, id: 'title' as keyof IsVisible },
+      { ref: languagesRef, id: 'languages' as keyof IsVisible },
+      { ref: frontendRef, id: 'frontend' as keyof IsVisible },
+      { ref: toolsRef, id: 'tools' as keyof IsVisible }
     ];
 
     refs.forEach(({ ref, id }) => {
       if (ref.current) {
-        ref.current.dataset.animateId = id;
-        observer.observe(ref.current);
+        const element = ref.current as HTMLElement;
+        element.dataset.animateId = id;
+        observer.observe(element);
       }
     });
 
@@ -70,7 +91,7 @@ const SkillsSection = () => {
     setIsDarkMode(initialTheme === 'dark');
 
     // Listen for theme changes from localStorage (navbar changes)
-    const handleStorageChange = (e) => {
+    const handleStorageChange = (e: StorageEvent) => {
       if (e.key === 'theme') {
         setIsDarkMode(e.newValue === 'dark');
       }
@@ -116,7 +137,7 @@ const SkillsSection = () => {
     };
   }, [isDarkMode]);
 
-  const skillGroups = [
+  const skillGroups: SkillGroup[] = [
     {
       title: 'Languages',
       skills: [
@@ -195,7 +216,7 @@ const SkillsSection = () => {
           Skills
         </h2>
         <div className="space-y-8 sm:space-y-10 lg:space-y-0 lg:grid lg:grid-cols-3 lg:gap-8 xl:gap-12">
-          {skillGroups.map((group, index) => (
+          {skillGroups.map((group) => (
             <div key={group.title} className="text-center">
               <h3 className="text-gray-900 text-xl sm:text-2xl font-semibold mb-4 sm:mb-6">
                 {group.title}
@@ -241,28 +262,32 @@ const SkillsSection = () => {
       
       <div className="space-y-8 sm:space-y-10 lg:space-y-0 lg:grid lg:grid-cols-3 lg:gap-8 xl:gap-12">
         {skillGroups.map((group, index) => {
-          const refMap = {
+          const refMap: Record<number, React.RefObject<HTMLDivElement>> = {
             0: languagesRef,
             1: frontendRef,
             2: toolsRef
           };
-          const visibilityMap = {
+          const visibilityMap: Record<number, keyof IsVisible> = {
             0: 'languages',
             1: 'frontend',
             2: 'tools'
           };
-          const delayMap = {
+          const delayMap: Record<number, string> = {
             0: 'delay-200',
             1: 'delay-400', 
             2: 'delay-600'
           };
 
+          const currentRef = refMap[index];
+          const visibilityKey = visibilityMap[index];
+          const delayClass = delayMap[index];
+
           return (
             <div 
               key={group.title} 
-              ref={refMap[index]}
-              className={`text-center transition-all duration-1000 ease-out ${delayMap[index]} ${
-                isVisible[visibilityMap[index]]
+              ref={currentRef}
+              className={`text-center transition-all duration-1000 ease-out ${delayClass} ${
+                isVisible[visibilityKey]
                   ? 'opacity-100 transform translate-y-0' 
                   : 'opacity-0 transform translate-y-12'
               }`}
@@ -275,12 +300,12 @@ const SkillsSection = () => {
                   <div
                     key={skill.name}
                     className={`flex flex-col items-center gap-2 transition-all duration-700 ease-out hover:scale-110 ${
-                      isVisible[visibilityMap[index]]
+                      isVisible[visibilityKey]
                         ? 'opacity-100 transform translate-y-0' 
                         : 'opacity-0 transform translate-y-4'
                     }`}
                     style={{
-                      transitionDelay: isVisible[visibilityMap[index]] 
+                      transitionDelay: isVisible[visibilityKey] 
                         ? `${(index * 200) + (skillIndex * 100) + 400}ms` 
                         : '0ms'
                     }}
