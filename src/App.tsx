@@ -24,6 +24,20 @@ interface Project {
 // Data
 const projects: Project[] = [
   {
+    title: "Vinayaga Crakers",
+    description: "Vinayaga Crackers online shop front-end design built with reactjs",
+    image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1735041300/Project_2_haqnin.png",
+    demoLink: "https://vinayagacrackers.vercel.app/",
+    githubLink: "https://github.com/yourusername/project2"
+  },
+  {
+    title: "Wepromoters Digital marketing",
+    description: "Digital marketing website using React.js, Tailwind CSS",
+    image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1745216653/Screenshot_2025-04-21_112217_qhpb9l.png",
+    demoLink: "https://adoradigitalmarketing.vercel.app/",
+    githubLink: "https://github.com/yourusername/project5"
+  },
+  {
     title: "Nextriad Soutions AI",
     description: "Developed an AI-powered solution at Nextriad Solutions to enhance automation and decision-making efficiency.",
     image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1739945478/Screenshot_2025-02-19_060300_ct4atr.png",
@@ -36,20 +50,6 @@ const projects: Project[] = [
     image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1739945596/Annotation_2024-10-20_203558_vhvbwt.png",
     demoLink: "https://feedback.nextriadsolutions.com/",
     githubLink: "https://github.com/yourusername/project5"
-  },
-  {
-    title: "Wepromoters Digital marketing",
-    description: "Digital marketing website using React.js, Tailwind CSS",
-    image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1745216653/Screenshot_2025-04-21_112217_qhpb9l.png",
-    demoLink: "https://wepromoterskvp.vercel.app/",
-    githubLink: "https://github.com/yourusername/project5"
-  },
-  {
-    title: "Vinayaga Crakers",
-    description: "Vinayaga Crackers online shop front-end design built with reactjs",
-    image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1735041300/Project_2_haqnin.png",
-    demoLink: "https://vinayagacrackers.vercel.app/",
-    githubLink: "https://github.com/yourusername/project2"
   },
   {
     title: "Translator app",
