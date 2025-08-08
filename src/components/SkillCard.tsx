@@ -151,7 +151,7 @@ const SkillsSection = () => {
         },
         {
           name: 'C',
-          image: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg'
+          image: 'https://cdn.jsdelivr.net/npm/@programming-languages-logos/c/c.svg'
         }
       ]
     },
