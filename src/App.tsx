@@ -17,21 +17,32 @@ interface Project {
   title: string;
   description: string;
   image: string;
+  images?: string[]; // Add this for multiple images
   demoLink: string;
   githubLink: string;
+  technologies?: string[]; // Add this for tech stack
+  features?: string[]; // Add this for key features
 }
 
 // Data
 const projects: Project[] = [
   {
-    title: "Vinayaga Crakers",
-    description: "Vinayaga Crackers online shop front-end design built with reactjs",
-    image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1735041300/Project_2_haqnin.png",
-    demoLink: "https://vinayagacrackers.vercel.app/",
-    githubLink: "https://github.com/yourusername/project2"
-  },
+  title: "Vinayaga Crakers",
+  description: "Vinayaga Crackers online shop front-end design built with reactjs",
+  image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1735041300/Project_2_haqnin.png",
+  images: [
+    "https://res.cloudinary.com/dhw6yweku/image/upload/v1754975534/Screenshot_2025-08-12_103915_gfynhm.png",
+    "https://res.cloudinary.com/dhw6yweku/image/upload/v1754975535/Screenshot_2025-08-12_104024_fufhgt.png",
+    "https://res.cloudinary.com/dhw6yweku/image/upload/v1754975535/Screenshot_2025-08-12_103943_ikyp6u.png"
+    // Add more screenshots here
+  ],
+  technologies: ["React", "JavaScript", "CSS3", "Responsive Design"],
+  features: ["Mobile Friendly", "Fast Loading", "Modern UI", "User Authentication"],
+  demoLink: "https://vinayagacrackers.vercel.app/",
+  githubLink: "https://github.com/yourusername/project2"
+},
   {
-    title: "Wepromoters Digital marketing",
+    title: "Adora Digital marketing",
     description: "Digital marketing website using React.js, Tailwind CSS",
     image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1745216653/Screenshot_2025-04-21_112217_qhpb9l.png",
     demoLink: "https://adoradigitalmarketing.vercel.app/",

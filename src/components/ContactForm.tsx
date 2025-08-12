@@ -68,7 +68,7 @@ const ContactForm = () => {
           },
           to: [
             {
-              email: 'sasi936020@gmail.com',
+              email: 'sasimca.dev@gmail.com',
               name: 'Sasi'
             }
           ],
