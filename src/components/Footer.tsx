@@ -18,13 +18,13 @@ const Footer = () => {
               A passionate front-end developer focused on creating beautiful and user-friendly web experiences.
             </p>
             <div className="flex gap-4">
-              <a href="https://github.com/Sasikumar072004" target="_blank" className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400">
+              <a href="https://github.com/sasikumarmcadev" target="_blank" className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400">
                 <Github className="w-5 h-5" />
               </a>
               <a href="https://www.linkedin.com/in/sasikumarmca/" target="_blank" className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400">
                 <Linkedin className="w-5 h-5" />
               </a>
-              <a href="mailto:sasimca.dev@gmail.com" target="_blank" className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400">
+              <a href="mailto:sasikumarmca.dev@gmail.com" target="_blank" className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400">
                 <Mail className="w-5 h-5" />
               </a>
             </div>
@@ -49,7 +49,7 @@ const Footer = () => {
           <div>
             <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">Contact</h3>
             <ul className="space-y-2 text-gray-600 dark:text-gray-300">
-              <li><a href="mailto:sasimca.dev@gmail.com" target="_blank">sasimca.dev@gmail.com</a></li>
+              <li><a href="mailto:sasikumarmca.dev@gmail.com" target="_blank">sasikumarmca.dev@gmail.com</a></li>
               <li>+91 93602 07567</li>
               <li>Coimbatore</li>
             </ul>

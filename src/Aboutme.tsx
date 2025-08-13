@@ -9,10 +9,10 @@ const AboutMe = () => {
     button: false
   });
 
-  const titleRef = useRef(null);
-  const cardRef = useRef(null);
-  const contentRef = useRef(null);
-  const buttonRef = useRef(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const observerOptions = {
@@ -23,7 +23,8 @@ const AboutMe = () => {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          const targetId = entry.target.dataset.animateId;
+          const target = entry.target as HTMLElement;
+          const targetId = target.dataset.animateId as keyof typeof isVisible;
           setIsVisible(prev => ({
             ...prev,
             [targetId]: true
@@ -57,7 +58,7 @@ const AboutMe = () => {
 
   const handleDownload = () => {
     // Redirect to the Google Drive resume link
-    window.open('https://drive.google.com/file/d/1BGLVCgRoMQgRxlNvf3XLZksauKlb6bO7/view', '_blank');
+    window.open('https://raw.githubusercontent.com/sasikumarmcadev/resume/d564fff3bb28742102878c4c493499be3cce36bc/Sasi-resume.pdf');
   };
 
   return (

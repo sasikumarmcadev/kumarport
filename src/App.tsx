@@ -28,7 +28,7 @@ interface Project {
 const projects: Project[] = [
   {
   title: "Vinayaga Crakers",
-  description: "Vinayaga Crackers online shop front-end design built with reactjs",
+  description: "Vinayaga Crackers is a responsive e-commerce platform built with React.js and Tailwind CSS, featuring a festive-themed interface for easy cracker shopping. Customers can browse categories, place orders, and view price lists with a smooth, user-friendly experience. The Contact page is integrated with Firebase for inquiries and quick connections. An Admin Panel allows administrators to view order details and manage customer purchases. Admins can also generate and provide PDF downloads of product orders for customers.",
   image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1735041300/Project_2_haqnin.png",
   images: [
     "https://res.cloudinary.com/dhw6yweku/image/upload/v1754975534/Screenshot_2025-08-12_103915_gfynhm.png",
@@ -36,46 +36,85 @@ const projects: Project[] = [
     "https://res.cloudinary.com/dhw6yweku/image/upload/v1754975535/Screenshot_2025-08-12_103943_ikyp6u.png"
     // Add more screenshots here
   ],
-  technologies: ["React", "JavaScript", "CSS3", "Responsive Design"],
-  features: ["Mobile Friendly", "Fast Loading", "Modern UI", "User Authentication"],
+  technologies: ["React", "CSS3", "Responsive Design", "Firebase"],
+  features: ["Mobile Friendly", "Admin Dashboard", "PDF Download for Customers", "Product Categories", "Modern UI", "User Authentication"],
   demoLink: "https://vinayagacrackers.vercel.app/",
   githubLink: "https://github.com/yourusername/project2"
 },
+
+
   {
     title: "Adora Digital marketing",
-    description: "Digital marketing website using React.js, Tailwind CSS",
+    description: "Adora Digital Marketing – A responsive digital marketing agency website built with React and Tailwind CSS, featuring Firebase-powered contact form integration for seamless client communication",
     image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1745216653/Screenshot_2025-04-21_112217_qhpb9l.png",
-    demoLink: "https://adoradigitalmarketing.vercel.app/",
-    githubLink: "https://github.com/yourusername/project5"
+    images: [
+    "https://res.cloudinary.com/dhw6yweku/image/upload/v1745216653/Screenshot_2025-04-21_112217_qhpb9l.png",
+    "https://res.cloudinary.com/dhw6yweku/image/upload/v1755063902/eji4nubpploeyeg1gdmv.png",
+    "https://res.cloudinary.com/dhw6yweku/image/upload/v1755063956/bx61fc9rggppap2zrjgw.png"
+    // Add more screenshots here
+  ],
+  technologies: ["React", "CSS3", "Responsive Design", "Firebase"],
+  features: ["Mobile Friendly", "Firebase-Powered Contact Form", "Fast Performance", "Interactive Work Carousel", "video Playback"],
+  demoLink: "https://adoradigitalmarketing.vercel.app/",
+  githubLink: "https://github.com/yourusername/project2"
   },
+
+
   {
     title: "Nextriad Soutions AI",
     description: "Developed an AI-powered solution at Nextriad Solutions to enhance automation and decision-making efficiency.",
     image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1739945478/Screenshot_2025-02-19_060300_ct4atr.png",
-    demoLink: "https://ai.nextriadsolutions.com/",
-    githubLink: "https://github.com/yourusername/project4"
-  },
+    images: [
+      "https://res.cloudinary.com/dhw6yweku/image/upload/v1739945478/Screenshot_2025-02-19_060300_ct4atr.png",
+    "https://res.cloudinary.com/dhw6yweku/image/upload/v1755019169/navewaxiz3tlcuv7fakn.png",
+    "https://res.cloudinary.com/dhw6yweku/image/upload/v1755019201/zliesext91s9kroefjah.png"
+  ],
+  technologies: ["React", "JavaScript", "CSS3", "Responsive Design"],
+  features: ["Mobile Friendly", "Fast Loading", "Modern UI", "User Authentication"],
+  demoLink: "https://ai.nextriadsolutions.com/",
+  githubLink: "https://github.com/yourusername/project2"
+},
+
   {
     title: "Feedback Form Nextriad solution",
     description: "Developed a client review system at Nextriad Solutions using React.js, Tailwind CSS, and Firebase to collect and manage customer feedback efficiently.",
     image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1739945596/Annotation_2024-10-20_203558_vhvbwt.png",
     demoLink: "https://feedback.nextriadsolutions.com/",
+    features: ["Mobile Friendly", "User friendly", "Modern UI"],
     githubLink: "https://github.com/yourusername/project5"
   },
+
   {
     title: "Translator app",
     description: "Developed a real-time Translator App using React Native and Groq Cloud for ultra-fast AI model inference. Supports instant translation between multiple languages with a clean, mobile-friendly UI.Integrated speech input and output for seamless voice-based communication.",
-    image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1753712386/Screenshot_2025-07-28_194918_gcyed0.png",
-    demoLink: "https://translate-app-rn.vercel.app/",
-    githubLink: "https://github.com/yourusername/project4"
+    image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1755064619/xf1h2mrce7nwhy1tssuy.png",
+    images: [
+    "https://res.cloudinary.com/dhw6yweku/image/upload/v1755064619/xf1h2mrce7nwhy1tssuy.png",
+    "https://res.cloudinary.com/dhw6yweku/image/upload/v1755064545/ipxbs44q8ri3zmvdmduj.png"
+    // Add more screenshots here
+  ],
+  technologies: ["React Native", "TailwindCss", "Responsive Design"],
+  features: ["Voice features", "Fast Translate", "Groq Cloud Api"],
+  demoLink: "https://translate-app-rn.vercel.app/",
+  githubLink: "https://github.com/yourusername/project2"
   },
+
+
   {
     title: "Sona Lacehouse",
     description: "Sona lacehouse online store built with React ",
     image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1735041282/Project_1_c2b3oe.png",
-    demoLink: "https://sonalacehouse-sivakasi.vercel.app/",
-    githubLink: "https://github.com/yourusername/project1"
+    images: [
+    "https://res.cloudinary.com/dhw6yweku/image/upload/v1735041282/Project_1_c2b3oe.png",
+    "https://res.cloudinary.com/dhw6yweku/image/upload/v1755064881/q3skwfexyds2hkz6lafo.png"
+    // Add more screenshots here
+  ],
+  technologies: ["React ", "TailwindCss"],
+  features: ["Pdf view", "Googele Map"],
+  demoLink: "https://translate-app-rn.vercel.app/",
+  githubLink: "https://github.com/yourusername/project2"
   },
+
   {
     title: "Walmart clone App",
     description: "Walmart clone app front-end design with reactjs",
