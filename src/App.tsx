@@ -59,7 +59,6 @@ const projects: Project[] = [
   githubLink: "https://github.com/yourusername/project2"
   },
 
-
   {
     title: "Nextriad Soutions AI",
     description: "Developed an AI-powered solution at Nextriad Solutions to enhance automation and decision-making efficiency.",
@@ -74,6 +73,22 @@ const projects: Project[] = [
   demoLink: "https://ai.nextriadsolutions.com/",
   githubLink: "https://github.com/yourusername/project2"
 },
+
+  {
+    title: "RazorPay Gateway",
+    description: "This project showcases a payment gateway integration using the Razorpay method, enabling smooth online transactions. It supports multiple payment options including UPI, credit cards, and debit cards for user convenience. With a secure and reliable checkout flow, it ensures fast and seamless payment experiences.",
+    image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1755753053/vg6voi2umdwke1r4mk9h.png",
+    images: [
+    "https://res.cloudinary.com/dhw6yweku/image/upload/v1755753053/vg6voi2umdwke1r4mk9h.png",
+    "https://res.cloudinary.com/dhw6yweku/image/upload/v1755753029/xon7nrucpwqwdnndze6a.png",
+    "https://res.cloudinary.com/dhw6yweku/image/upload/v1755753227/fg53nh3umtewszlmjduu.png"
+
+  ],
+  technologies: ["React", "TailwindCss"],
+  features: ["RazerPay", "Payment Gateway Intergration"],
+  demoLink: "https://razorpaymentgateway.vercel.app/",
+  githubLink: "https://github.com/yourusername/project2"
+  },
 
   {
     title: "Feedback Form Nextriad solution",
@@ -91,7 +106,6 @@ const projects: Project[] = [
     images: [
     "https://res.cloudinary.com/dhw6yweku/image/upload/v1755064619/xf1h2mrce7nwhy1tssuy.png",
     "https://res.cloudinary.com/dhw6yweku/image/upload/v1755064545/ipxbs44q8ri3zmvdmduj.png"
-    // Add more screenshots here
   ],
   technologies: ["React Native", "TailwindCss", "Responsive Design"],
   features: ["Voice features", "Fast Translate", "Groq Cloud Api"],
@@ -107,7 +121,7 @@ const projects: Project[] = [
     images: [
     "https://res.cloudinary.com/dhw6yweku/image/upload/v1735041282/Project_1_c2b3oe.png",
     "https://res.cloudinary.com/dhw6yweku/image/upload/v1755064881/q3skwfexyds2hkz6lafo.png"
-    // Add more screenshots here
+
   ],
   technologies: ["React ", "TailwindCss"],
   features: ["Pdf view", "Googele Map"],
