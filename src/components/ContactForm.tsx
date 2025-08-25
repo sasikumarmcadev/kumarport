@@ -64,7 +64,7 @@ const ContactForm = () => {
         {
           sender: {
             name: formData.name,
-            email: formData.email
+            email: 'sasi93602075@gmail.com'
           },
           to: [
             {
