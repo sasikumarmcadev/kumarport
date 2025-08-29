@@ -58,7 +58,7 @@ const AboutMe = () => {
 
   const handleDownload = () => {
     // Redirect to the Google Drive resume link
-    window.open('https://raw.githubusercontent.com/sasikumarmcadev/resume/993eef213d5f7c070e04339832d319412ed03646/SasiCV.pdf');
+    window.open('https://raw.githubusercontent.com/sasikumarmcadev/resume/f7106f9ffa9ed21879fa40dbd88ee9eff0fb1702/SasikumarCV.pdf');
   };
 
   return (
