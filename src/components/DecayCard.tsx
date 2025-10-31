@@ -150,7 +150,7 @@ const DecayCard = ({ width = 600, height = 600, image = 'https://images.unsplash
         </filter>
         <g clipPath="url(#circleClip)">
           <image
-            href="https://res.cloudinary.com/dhw6yweku/image/upload/v1733667418/sasi007_a1qvjo.jpg"
+            href="https://res.cloudinary.com/dhw6yweku/image/upload/v1761918426/20251023_192339_a3pwmn.png"
             x="0"
             y="0"
             width="1000"
