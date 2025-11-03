@@ -109,7 +109,7 @@ const projects: Project[] = [
   ],
   technologies: ["React Native", "TailwindCss", "Responsive Design"],
   features: ["Voice features", "Fast Translate", "Groq Cloud Api"],
-  demoLink: "https://translate-app-rn.vercel.app/",
+  demoLink: "https://translator.sasikumar.in/",
   githubLink: "https://github.com/yourusername/project2"
   },
 
