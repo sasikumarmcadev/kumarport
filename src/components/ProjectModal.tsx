@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, ChevronLeft, ChevronRight, ExternalLink, Github } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
 
 interface Project {
   title: string;
@@ -62,12 +62,12 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
 
   const navigateImage = (direction: 'next' | 'prev') => {
     if (!hasMultipleImages) return;
-    
+
     // Pause auto-play when user navigates manually
     setIsAutoPlaying(false);
     // Resume after 5 seconds of inactivity
     setTimeout(() => setIsAutoPlaying(true), 5000);
-    
+
     setCurrentImageIndex(prev => {
       if (direction === 'next') {
         return (prev + 1) % images.length;
@@ -82,7 +82,7 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
     setIsAutoPlaying(false);
     // Resume after 5 seconds of inactivity
     setTimeout(() => setIsAutoPlaying(true), 5000);
-    
+
     setCurrentImageIndex(index);
   };
 
@@ -98,11 +98,11 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Backdrop */}
-      <div 
+      <div
         className="absolute inset-0 bg-black/70 backdrop-blur-sm"
         onClick={onClose}
       />
-      
+
       {/* Modal Content */}
       <div className="relative bg-white dark:bg-gray-900 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-hidden shadow-2xl">
         {/* Header */}
@@ -136,7 +136,7 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
                   (e.target as HTMLImageElement).src = 'https://via.placeholder.com/800x450/f3f4f6/9ca3af?text=Image+Not+Available';
                 }}
               />
-              
+
               {/* Navigation Arrows */}
               {hasMultipleImages && (
                 <>
@@ -158,7 +158,7 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
               )}
 
               {/* Image Counter */}
-              
+
             </div>
 
             {/* Image Dots */}
@@ -168,11 +168,10 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
                   <button
                     key={index}
                     onClick={() => goToImage(index)}
-                    className={`w-2 h-2 rounded-full transition-all duration-200 ${
-                      index === currentImageIndex
-                        ? 'bg-blue-600 w-6'
-                        : 'bg-gray-400 hover:bg-gray-600'
-                    }`}
+                    className={`w-2 h-2 rounded-full transition-all duration-200 ${index === currentImageIndex
+                      ? 'bg-blue-600 w-6'
+                      : 'bg-gray-400 hover:bg-gray-600'
+                      }`}
                   />
                 ))}
               </div>
@@ -229,12 +228,11 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
                 href={project.demoLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-3 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition-all duration-200 hover:shadow-lg transform hover:-translate-y-0.5"
+                className="flex items-center justify-center gap-3 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition-all duration-200 hover:shadow-lg transform hover:-translate-y-0.5 w-full"
               >
                 <ExternalLink className="w-5 h-5" />
                 View Live Demo
               </a>
-             
             </div>
           </div>
         </div>

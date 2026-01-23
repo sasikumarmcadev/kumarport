@@ -27,6 +27,35 @@ interface Project {
 // Data
 const projects: Project[] = [
   {
+  title: "Online Exam Portal",
+  description: "Built a secure online exam interface using React and Tailwind CSS with fullscreen enforcement, timer, and auto-submission. Developed admin and student dashboards with bilingual support and backend API integration.",
+  image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1769163965/Screenshot_2026-01-23_155040_nvay3q.png",
+  images: [
+    "https://res.cloudinary.com/dhw6yweku/image/upload/v1769163965/Screenshot_2026-01-23_155040_nvay3q.png",
+    "https://res.cloudinary.com/dhw6yweku/image/upload/v1769163965/Screenshot_2026-01-23_155150_t0zwum.png",
+    "https://res.cloudinary.com/dhw6yweku/image/upload/v1769163965/Screenshot_2026-01-23_155205_i5espy.png"
+    // Add more screenshots here
+  ],
+technologies: [
+  "React.js",
+  "CSS3",
+  "Responsive Web Design",
+  "Firebase Authentication & Database"
+],
+
+features: [
+  "Mobile-Friendly Exam Interface",
+  "Admin Dashboard for Exam Management",
+  "Secure User Authentication via Access Code",
+  "Automated Exam Evaluation & Result Tracking",
+  "PDF Result Download for Students",
+  "Bilingual Exam Support (English & Tamil)",
+  "Modern & Clean UI"
+],
+demoLink: "https://exam.saivedhaacademy.in/",
+githubLink: "https://github.com/yourusername/project2"
+},
+  {
   title: "Vinayaga Crakers",
   description: "Vinayaga Crackers is a responsive e-commerce platform built with React.js and Tailwind CSS, featuring a festive-themed interface for easy cracker shopping. Customers can browse categories, place orders, and view price lists with a smooth, user-friendly experience. The Contact page is integrated with Firebase for inquiries and quick connections. An Admin Panel allows administrators to view order details and manage customer purchases. Admins can also generate and provide PDF downloads of product orders for customers.",
   image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1735041300/Project_2_haqnin.png",
@@ -70,7 +99,7 @@ const projects: Project[] = [
   ],
   technologies: ["React", "JavaScript", "CSS3", "Responsive Design"],
   features: ["Mobile Friendly", "Fast Loading", "Modern UI", "User Authentication"],
-  demoLink: "https://ai.nextriadsolutions.com/",
+  demoLink: "https://ai.nextriadsolutions.in/",
   githubLink: "https://github.com/yourusername/project2"
 },
 
@@ -90,14 +119,6 @@ const projects: Project[] = [
   githubLink: "https://github.com/yourusername/project2"
   },
 
-  {
-    title: "Feedback Form Nextriad solution",
-    description: "Developed a client review system at Nextriad Solutions using React.js, Tailwind CSS, and Firebase to collect and manage customer feedback efficiently.",
-    image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1739945596/Annotation_2024-10-20_203558_vhvbwt.png",
-    demoLink: "https://feedback.nextriadsolutions.com/",
-    features: ["Mobile Friendly", "User friendly", "Modern UI"],
-    githubLink: "https://github.com/yourusername/project5"
-  },
 
   {
     title: "Translator app",
@@ -127,14 +148,6 @@ const projects: Project[] = [
   features: ["Pdf view", "Googele Map"],
   demoLink: "https://translate-app-rn.vercel.app/",
   githubLink: "https://github.com/yourusername/project2"
-  },
-
-  {
-    title: "Walmart clone App",
-    description: "Walmart clone app front-end design with reactjs",
-    image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1735041311/Project_3_bwywkd.png",
-    demoLink: "https://walmart-clone-responsive.vercel.app/",
-    githubLink: "https://github.com/yourusername/project3"
   }
 ];
 
