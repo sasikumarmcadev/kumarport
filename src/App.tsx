@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import Lenis from '@studio-freight/lenis';
 import { ThemeProvider } from 'next-themes';
 import ProjectsContainer from './components/ProjectsContainer';
 import ContactForm from './components/ContactForm';
@@ -17,59 +18,59 @@ interface Project {
   title: string;
   description: string;
   image: string;
-  images?: string[]; // Add this for multiple images
+  images?: string[];
   demoLink: string;
   githubLink: string;
-  technologies?: string[]; // Add this for tech stack
-  features?: string[]; // Add this for key features
+  technologies?: string[];
+  features?: string[];
 }
 
 // Data
 const projects: Project[] = [
   {
-  title: "Online Exam Portal",
-  description: "Built a secure online exam interface using React and Tailwind CSS with fullscreen enforcement, timer, and auto-submission. Developed admin and student dashboards with bilingual support and backend API integration.",
-  image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1769163965/Screenshot_2026-01-23_155040_nvay3q.png",
-  images: [
-    "https://res.cloudinary.com/dhw6yweku/image/upload/v1769163965/Screenshot_2026-01-23_155040_nvay3q.png",
-    "https://res.cloudinary.com/dhw6yweku/image/upload/v1769163965/Screenshot_2026-01-23_155150_t0zwum.png",
-    "https://res.cloudinary.com/dhw6yweku/image/upload/v1769163965/Screenshot_2026-01-23_155205_i5espy.png"
-    // Add more screenshots here
-  ],
-technologies: [
-  "React.js",
-  "CSS3",
-  "Responsive Web Design",
-  "Firebase Authentication & Database"
-],
+    title: "Online Exam Portal",
+    description: "Built a secure online exam interface using React and Tailwind CSS with fullscreen enforcement, timer, and auto-submission. Developed admin and student dashboards with bilingual support and backend API integration.",
+    image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1769163965/Screenshot_2026-01-23_155040_nvay3q.png",
+    images: [
+      "https://res.cloudinary.com/dhw6yweku/image/upload/v1769163965/Screenshot_2026-01-23_155040_nvay3q.png",
+      "https://res.cloudinary.com/dhw6yweku/image/upload/v1769163965/Screenshot_2026-01-23_155150_t0zwum.png",
+      "https://res.cloudinary.com/dhw6yweku/image/upload/v1769163965/Screenshot_2026-01-23_155205_i5espy.png"
+      // Add more screenshots here
+    ],
+    technologies: [
+      "React.js",
+      "CSS3",
+      "Responsive Web Design",
+      "Firebase Authentication & Database"
+    ],
 
-features: [
-  "Mobile-Friendly Exam Interface",
-  "Admin Dashboard for Exam Management",
-  "Secure User Authentication via Access Code",
-  "Automated Exam Evaluation & Result Tracking",
-  "PDF Result Download for Students",
-  "Bilingual Exam Support (English & Tamil)",
-  "Modern & Clean UI"
-],
-demoLink: "https://exam.saivedhaacademy.in/",
-githubLink: "https://github.com/yourusername/project2"
-},
+    features: [
+      "Mobile-Friendly Exam Interface",
+      "Admin Dashboard for Exam Management",
+      "Secure User Authentication via Access Code",
+      "Automated Exam Evaluation & Result Tracking",
+      "PDF Result Download for Students",
+      "Bilingual Exam Support (English & Tamil)",
+      "Modern & Clean UI"
+    ],
+    demoLink: "https://exam.saivedhaacademy.in/",
+    githubLink: "https://github.com/yourusername/project2"
+  },
   {
-  title: "Vinayaga Crakers",
-  description: "Vinayaga Crackers is a responsive e-commerce platform built with React.js and Tailwind CSS, featuring a festive-themed interface for easy cracker shopping. Customers can browse categories, place orders, and view price lists with a smooth, user-friendly experience. The Contact page is integrated with Firebase for inquiries and quick connections. An Admin Panel allows administrators to view order details and manage customer purchases. Admins can also generate and provide PDF downloads of product orders for customers.",
-  image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1735041300/Project_2_haqnin.png",
-  images: [
-    "https://res.cloudinary.com/dhw6yweku/image/upload/v1754975534/Screenshot_2025-08-12_103915_gfynhm.png",
-    "https://res.cloudinary.com/dhw6yweku/image/upload/v1754975535/Screenshot_2025-08-12_104024_fufhgt.png",
-    "https://res.cloudinary.com/dhw6yweku/image/upload/v1754975535/Screenshot_2025-08-12_103943_ikyp6u.png"
-    // Add more screenshots here
-  ],
-  technologies: ["React", "CSS3", "Responsive Design", "Firebase"],
-  features: ["Mobile Friendly", "Admin Dashboard", "PDF Download for Customers", "Product Categories", "Modern UI", "User Authentication"],
-  demoLink: "https://vinayagacrackers.vercel.app/",
-  githubLink: "https://github.com/yourusername/project2"
-},
+    title: "Vinayaga Crakers",
+    description: "Vinayaga Crackers is a responsive e-commerce platform built with React.js and Tailwind CSS, featuring a festive-themed interface for easy cracker shopping. Customers can browse categories, place orders, and view price lists with a smooth, user-friendly experience. The Contact page is integrated with Firebase for inquiries and quick connections. An Admin Panel allows administrators to view order details and manage customer purchases. Admins can also generate and provide PDF downloads of product orders for customers.",
+    image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1735041300/Project_2_haqnin.png",
+    images: [
+      "https://res.cloudinary.com/dhw6yweku/image/upload/v1754975534/Screenshot_2025-08-12_103915_gfynhm.png",
+      "https://res.cloudinary.com/dhw6yweku/image/upload/v1754975535/Screenshot_2025-08-12_104024_fufhgt.png",
+      "https://res.cloudinary.com/dhw6yweku/image/upload/v1754975535/Screenshot_2025-08-12_103943_ikyp6u.png"
+      // Add more screenshots here
+    ],
+    technologies: ["React", "CSS3", "Responsive Design", "Firebase"],
+    features: ["Mobile Friendly", "Admin Dashboard", "PDF Download for Customers", "Product Categories", "Modern UI", "User Authentication"],
+    demoLink: "https://vinayagacrackers.vercel.app/",
+    githubLink: "https://github.com/yourusername/project2"
+  },
 
 
   {
@@ -77,15 +78,15 @@ githubLink: "https://github.com/yourusername/project2"
     description: "Adora Digital Marketing – A responsive digital marketing agency website built with React and Tailwind CSS, featuring Firebase-powered contact form integration for seamless client communication",
     image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1745216653/Screenshot_2025-04-21_112217_qhpb9l.png",
     images: [
-    "https://res.cloudinary.com/dhw6yweku/image/upload/v1745216653/Screenshot_2025-04-21_112217_qhpb9l.png",
-    "https://res.cloudinary.com/dhw6yweku/image/upload/v1755063902/eji4nubpploeyeg1gdmv.png",
-    "https://res.cloudinary.com/dhw6yweku/image/upload/v1755063956/bx61fc9rggppap2zrjgw.png"
-    // Add more screenshots here
-  ],
-  technologies: ["React", "CSS3", "Responsive Design", "Firebase"],
-  features: ["Mobile Friendly", "Firebase-Powered Contact Form", "Fast Performance", "Interactive Work Carousel", "video Playback"],
-  demoLink: "https://adoradigitalmarketing.vercel.app/",
-  githubLink: "https://github.com/yourusername/project2"
+      "https://res.cloudinary.com/dhw6yweku/image/upload/v1745216653/Screenshot_2025-04-21_112217_qhpb9l.png",
+      "https://res.cloudinary.com/dhw6yweku/image/upload/v1755063902/eji4nubpploeyeg1gdmv.png",
+      "https://res.cloudinary.com/dhw6yweku/image/upload/v1755063956/bx61fc9rggppap2zrjgw.png"
+      // Add more screenshots here
+    ],
+    technologies: ["React", "CSS3", "Responsive Design", "Firebase"],
+    features: ["Mobile Friendly", "Firebase-Powered Contact Form", "Fast Performance", "Interactive Work Carousel", "video Playback"],
+    demoLink: "https://adoradigitalmarketing.vercel.app/",
+    githubLink: "https://github.com/yourusername/project2"
   },
 
   {
@@ -94,29 +95,29 @@ githubLink: "https://github.com/yourusername/project2"
     image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1739945478/Screenshot_2025-02-19_060300_ct4atr.png",
     images: [
       "https://res.cloudinary.com/dhw6yweku/image/upload/v1739945478/Screenshot_2025-02-19_060300_ct4atr.png",
-    "https://res.cloudinary.com/dhw6yweku/image/upload/v1755019169/navewaxiz3tlcuv7fakn.png",
-    "https://res.cloudinary.com/dhw6yweku/image/upload/v1755019201/zliesext91s9kroefjah.png"
-  ],
-  technologies: ["React", "JavaScript", "CSS3", "Responsive Design"],
-  features: ["Mobile Friendly", "Fast Loading", "Modern UI", "User Authentication"],
-  demoLink: "https://ai.nextriadsolutions.in/",
-  githubLink: "https://github.com/yourusername/project2"
-},
+      "https://res.cloudinary.com/dhw6yweku/image/upload/v1755019169/navewaxiz3tlcuv7fakn.png",
+      "https://res.cloudinary.com/dhw6yweku/image/upload/v1755019201/zliesext91s9kroefjah.png"
+    ],
+    technologies: ["React", "JavaScript", "CSS3", "Responsive Design"],
+    features: ["Mobile Friendly", "Fast Loading", "Modern UI", "User Authentication"],
+    demoLink: "https://ai.nextriadsolutions.in/",
+    githubLink: "https://github.com/yourusername/project2"
+  },
 
   {
     title: "RazorPay Gateway",
     description: "This project showcases a payment gateway integration using the Razorpay method, enabling smooth online transactions. It supports multiple payment options including UPI, credit cards, and debit cards for user convenience. With a secure and reliable checkout flow, it ensures fast and seamless payment experiences.",
     image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1755753053/vg6voi2umdwke1r4mk9h.png",
     images: [
-    "https://res.cloudinary.com/dhw6yweku/image/upload/v1755753053/vg6voi2umdwke1r4mk9h.png",
-    "https://res.cloudinary.com/dhw6yweku/image/upload/v1755753029/xon7nrucpwqwdnndze6a.png",
-    "https://res.cloudinary.com/dhw6yweku/image/upload/v1755753227/fg53nh3umtewszlmjduu.png"
+      "https://res.cloudinary.com/dhw6yweku/image/upload/v1755753053/vg6voi2umdwke1r4mk9h.png",
+      "https://res.cloudinary.com/dhw6yweku/image/upload/v1755753029/xon7nrucpwqwdnndze6a.png",
+      "https://res.cloudinary.com/dhw6yweku/image/upload/v1755753227/fg53nh3umtewszlmjduu.png"
 
-  ],
-  technologies: ["React", "TailwindCss"],
-  features: ["RazerPay", "Payment Gateway Intergration"],
-  demoLink: "https://razorpaymentgateway.vercel.app/",
-  githubLink: "https://github.com/yourusername/project2"
+    ],
+    technologies: ["React", "TailwindCss"],
+    features: ["RazerPay", "Payment Gateway Intergration"],
+    demoLink: "https://razorpaymentgateway.vercel.app/",
+    githubLink: "https://github.com/yourusername/project2"
   },
 
 
@@ -125,13 +126,13 @@ githubLink: "https://github.com/yourusername/project2"
     description: "Developed a real-time Translator App using React Native and Groq Cloud for ultra-fast AI model inference. Supports instant translation between multiple languages with a clean, mobile-friendly UI.Integrated speech input and output for seamless voice-based communication.",
     image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1755064619/xf1h2mrce7nwhy1tssuy.png",
     images: [
-    "https://res.cloudinary.com/dhw6yweku/image/upload/v1755064619/xf1h2mrce7nwhy1tssuy.png",
-    "https://res.cloudinary.com/dhw6yweku/image/upload/v1755064545/ipxbs44q8ri3zmvdmduj.png"
-  ],
-  technologies: ["React Native", "TailwindCss", "Responsive Design"],
-  features: ["Voice features", "Fast Translate", "Groq Cloud Api"],
-  demoLink: "https://translator.sasikumar.in/",
-  githubLink: "https://github.com/yourusername/project2"
+      "https://res.cloudinary.com/dhw6yweku/image/upload/v1755064619/xf1h2mrce7nwhy1tssuy.png",
+      "https://res.cloudinary.com/dhw6yweku/image/upload/v1755064545/ipxbs44q8ri3zmvdmduj.png"
+    ],
+    technologies: ["React Native", "TailwindCss", "Responsive Design"],
+    features: ["Voice features", "Fast Translate", "Groq Cloud Api"],
+    demoLink: "https://translator.sasikumar.in/",
+    githubLink: "https://github.com/yourusername/project2"
   },
 
 
@@ -140,39 +141,69 @@ githubLink: "https://github.com/yourusername/project2"
     description: "Sona lacehouse online store built with React ",
     image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1735041282/Project_1_c2b3oe.png",
     images: [
-    "https://res.cloudinary.com/dhw6yweku/image/upload/v1735041282/Project_1_c2b3oe.png",
-    "https://res.cloudinary.com/dhw6yweku/image/upload/v1755064881/q3skwfexyds2hkz6lafo.png"
+      "https://res.cloudinary.com/dhw6yweku/image/upload/v1735041282/Project_1_c2b3oe.png",
+      "https://res.cloudinary.com/dhw6yweku/image/upload/v1755064881/q3skwfexyds2hkz6lafo.png"
 
-  ],
-  technologies: ["React ", "TailwindCss"],
-  features: ["Pdf view", "Googele Map"],
-  demoLink: "https://translate-app-rn.vercel.app/",
-  githubLink: "https://github.com/yourusername/project2"
+    ],
+    technologies: ["React ", "TailwindCss"],
+    features: ["Pdf view", "Googele Map"],
+    demoLink: "https://translate-app-rn.vercel.app/",
+    githubLink: "https://github.com/yourusername/project2"
   }
 ];
+
+import Cursor from './components/Cursor';
 
 const AppContent: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
+  useEffect(() => {
+    const lenis = new Lenis({
+      duration: 2.0,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      orientation: 'vertical',
+      gestureOrientation: 'vertical',
+      smoothWheel: true,
+      wheelMultiplier: 1,
+      smoothTouch: false,
+      touchMultiplier: 2,
+    } as any);
+
+    let rafId: number;
+
+    function raf(time: number) {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    }
+
+    rafId = requestAnimationFrame(raf);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+    };
+  }, []);
+
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
+      <Cursor />
       <Navbar />
-      
-      <Homebar />  
+
+      <Homebar />
       <TechScroll />
-      
+
       <AboutMe />
       <SkillCard />
       <TimelineDemo />
-      
+
       {/* Projects Section */}
       <section id="projects" className="py-16 lg:px-10">
         <div className="container mx-auto px-6">
           <AnimatedSection direction="up">
             <h2 className="text-3xl font-bold text-center text-gray-800 dark:text-white mb-12">Projects</h2>
-            <ProjectsContainer 
-              projects={projects} 
-              onProjectSelect={setSelectedProject} 
+            <ProjectsContainer
+              projects={projects}
+              onProjectSelect={setSelectedProject}
             />
           </AnimatedSection>
         </div>
@@ -193,9 +224,9 @@ const AppContent: React.FC = () => {
 
       {/* Project Modal */}
       {selectedProject && (
-        <ProjectModal 
-          project={selectedProject} 
-          onClose={() => setSelectedProject(null)} 
+        <ProjectModal
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
         />
       )}
     </div>

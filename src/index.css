@@ -25,7 +25,6 @@
 html {
   scrollbar-width: thin;
   scrollbar-color: #5687c0 #f5f5f5;
-  scroll-behavior: smooth;
 }
 
 html.dark {
@@ -74,6 +73,7 @@ html.dark ::-webkit-scrollbar-track {
     opacity: 0;
     transform: translateY(20px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -87,4 +87,26 @@ html.dark ::-webkit-scrollbar-track {
 /* Typed cursor customization */
 .typed-cursor {
   @apply text-blue-600 dark:text-blue-400;
+}
+
+/* Lenis Recommended CSS */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
 }

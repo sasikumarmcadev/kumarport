@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import { useState, useEffect, useRef } from "react";
 import { Sun, Moon, Menu, X } from "lucide-react";
 import DecryptedText from "../components/ui/DecryptedText";
@@ -95,11 +96,10 @@ const FloatingNavbar = () => {
   return (
     <div className={theme === "dark" ? "dark" : ""}>
       <nav
-        className={`fixed top-4 left-1/2 transform -translate-x-1/2 z-50 transition-all duration-300 ease-in-out ${
-          isScrolled
-            ? "w-11/12 max-w-4xl bg-white/90 dark:bg-gray-900/90 backdrop-blur-lg shadow-xl border border-gray-200/20 dark:border-gray-700/20"
-            : "w-11/12 max-w-6xl bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm shadow-lg border border-gray-200/10 dark:border-gray-700/10"
-        } rounded-2xl px-4 sm:px-6 lg:px-8`}
+        className={`fixed top-4 left-1/2 transform -translate-x-1/2 z-50 transition-all duration-300 ease-in-out ${isScrolled
+          ? "w-11/12 max-w-4xl bg-white/90 dark:bg-gray-900/90 backdrop-blur-lg shadow-xl border border-gray-200/20 dark:border-gray-700/20"
+          : "w-11/12 max-w-6xl bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm shadow-lg border border-gray-200/10 dark:border-gray-700/10"
+          } rounded-2xl px-4 sm:px-6 lg:px-8`}
       >
         <div className="py-3 sm:py-4">
           <div className="flex justify-between items-center">
@@ -109,7 +109,7 @@ const FloatingNavbar = () => {
                 text="Sasi."
                 className="font-poppins text-2xl sm:text-4 font-semibold"
                 animateOn="view"
-                revealDirection="center" 
+                revealDirection="center"
               />
             </div>
 
@@ -120,13 +120,14 @@ const FloatingNavbar = () => {
                   key={item.id}
                   className="relative overflow-hidden rounded-xl"
                 >
-                  <button
+                  <motion.button
+                    whileHover={{ scale: 1.1 }}
+                    whileTap={{ scale: 0.95 }}
                     onClick={() => scrollToSection(item.id)}
-                    className={`px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 relative z-10 ${
-                      activeSection === item.id
-                        ? "text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30"
-                        : "text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400"
-                    }`}
+                    className={`px-4 py-2 rounded-xl text-sm font-medium relative z-10 ${activeSection === item.id
+                      ? "text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30"
+                      : "text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400"
+                      }`}
                     onMouseMove={(e) => {
                       if (activeSection !== item.id) {
                         const rect = e.currentTarget.getBoundingClientRect();
@@ -165,7 +166,7 @@ const FloatingNavbar = () => {
                       />
                     )}
                     <span className="relative z-10">{item.name}</span>
-                  </button>
+                  </motion.button>
                 </div>
               ))}
             </div>
@@ -201,9 +202,8 @@ const FloatingNavbar = () => {
 
           {/* Mobile Navigation */}
           <div
-            className={`lg:hidden overflow-hidden transition-all duration-300 ease-in-out ${
-              isOpen ? "max-h-64 opacity-100 mt-4" : "max-h-0 opacity-0"
-            }`}
+            className={`lg:hidden overflow-hidden transition-all duration-300 ease-in-out ${isOpen ? "max-h-64 opacity-100 mt-4" : "max-h-0 opacity-0"
+              }`}
           >
             <div className="space-y-1 pt-2 border-t border-gray-200/20 dark:border-gray-700/20">
               {navItems.map((item) => (
@@ -213,11 +213,10 @@ const FloatingNavbar = () => {
                 >
                   <button
                     onClick={() => scrollToSection(item.id)}
-                    className={`block w-full text-left py-3 px-4 text-sm font-medium rounded-xl transition-all duration-200 relative z-10 ${
-                      activeSection === item.id
-                        ? "bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400"
-                        : "text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400"
-                    }`}
+                    className={`block w-full text-left py-3 px-4 text-sm font-medium rounded-xl transition-all duration-200 relative z-10 ${activeSection === item.id
+                      ? "bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400"
+                      : "text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400"
+                      }`}
                     onMouseMove={(e) => {
                       if (activeSection !== item.id) {
                         const rect = e.currentTarget.getBoundingClientRect();
