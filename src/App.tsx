@@ -28,6 +28,22 @@ interface Project {
 // Data
 const projects: Project[] = [
   {
+    title: "Kailash Cottons",
+    description: "An elegant e-commerce platform for premium cotton sarees, featuring a mobile-first design, interactive Instagram video feeds, and seamless store location integration. Developed to provide a premium online shopping experience for traditional saree enthusiasts.",
+    image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1771938909/Screenshot_2026-01-31_204802_t1v3xy.png",
+    images: [
+      "https://res.cloudinary.com/dhw6yweku/image/upload/v1771938898/Screenshot_2026-01-31_205050_dqwhv7.png",
+      "https://res.cloudinary.com/dhw6yweku/image/upload/v1771938890/Screenshot_2026-01-31_204850_u5wesf.png",
+      "https://res.cloudinary.com/dhw6yweku/image/upload/v1771938909/Screenshot_2026-01-31_204802_t1v3xy.png",
+      "https://res.cloudinary.com/dhw6yweku/image/upload/v1771938917/Screenshot_2026-01-31_205130_zhbtca.png",
+      "https://res.cloudinary.com/dhw6yweku/image/upload/v1771938920/Screenshot_2026-01-31_204741_oi5zer.png"
+    ],
+    technologies: ["React.js", "Tailwind CSS", "Lucide React", "Google Maps API", "Instagram Integration"],
+    features: ["Interactive Instagram Feeds", "Category-based Shopping", "Store Locator with Google Maps", "Brand Story Section", "WhatsApp Support Integration", "Responsive Mobile Navigation"],
+    demoLink: "https://kailashcottons.com/",
+    githubLink: "https://github.com/yourusername/project2"
+  },
+  {
     title: "Online Exam Portal",
     description: "Built a secure online exam interface using React and Tailwind CSS with fullscreen enforcement, timer, and auto-submission. Developed admin and student dashboards with bilingual support and backend API integration.",
     image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1769163965/Screenshot_2026-01-23_155040_nvay3q.png",
