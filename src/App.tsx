@@ -38,9 +38,9 @@ const projects: Project[] = [
       "https://res.cloudinary.com/dhw6yweku/image/upload/v1771938917/Screenshot_2026-01-31_205130_zhbtca.png",
       "https://res.cloudinary.com/dhw6yweku/image/upload/v1771938920/Screenshot_2026-01-31_204741_oi5zer.png"
     ],
-    technologies: ["React.js", "Tailwind CSS", "Lucide React", "Google Maps API", "Instagram Integration"],
+    technologies: ["React.js", "Tailwind CSS", "Lucide React", "Google Maps API"],
     features: ["Interactive Instagram Feeds", "Category-based Shopping", "Store Locator with Google Maps", "Brand Story Section", "WhatsApp Support Integration", "Responsive Mobile Navigation"],
-    demoLink: "https://kailashcottons.com/",
+    demoLink: "https://kailashcottons.in/",
     githubLink: "https://github.com/yourusername/project2"
   },
   {
