@@ -28,6 +28,29 @@ interface Project {
 // Data
 const projects: Project[] = [
   {
+    title: "DeciMindAI",
+    description: "An AI-powered academic productivity platform that transforms prompts into structured learning materials and professional documents. It generates comprehensive academic answers, presentations, and reports using advanced AI workflows. The system features a PPT generator, intelligent reasoning mode, and multimodal OCR support for complete study management.",
+    image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1777641207/Screenshot_2026-05-01_184249_oeoyjm.png",
+    images: [
+      "https://res.cloudinary.com/dhw6yweku/image/upload/v1777641207/Screenshot_2026-05-01_184249_oeoyjm.png",
+      "https://res.cloudinary.com/dhw6yweku/image/upload/v1777641206/Screenshot_2026-05-01_184101_a2ocsi.png",
+      "https://res.cloudinary.com/dhw6yweku/image/upload/v1777641207/Screenshot_2026-05-01_184151_u7drqs.png",
+      "https://res.cloudinary.com/dhw6yweku/image/upload/v1777641206/Screenshot_2026-05-01_184114_hhm4uy.png",
+      "https://res.cloudinary.com/dhw6yweku/image/upload/v1777641207/Screenshot_2026-05-01_184241_ylbxui.png"
+    ],
+    technologies: ["Next.js", "Groq AI", "Firebase", "ShadCN UI", "PptxGenJS", "Tailwind CSS", "OCR.space API"],
+    features: [
+      "AI Study Assistant (Structured Answers)",
+      "Intelligent Reasoning Mode (Chain of Thought)",
+      "Automated PPT Generation with Preview",
+      "Quiz Engine with Performance Analytics",
+      "OCR & PDF Parsing for Document Automation",
+      "Export to PDF, DOCX, and PPTX"
+    ],
+    demoLink: "#",
+    githubLink: "#"
+  },
+  {
     title: "MMA Chit Funds Management System",
     description: "A modern full-stack platform designed to streamline chit fund operations with high performance and scalability. It enables efficient management of members, collections, and financial transactions while providing real-time analytics dashboards with role-based access. The system integrates automated reminders and WhatsApp notifications for seamless communication.",
     image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1777640502/Screenshot_2026-04-13_190944_f8prdv.png",
