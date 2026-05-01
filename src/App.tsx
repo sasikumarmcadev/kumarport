@@ -180,20 +180,6 @@ const projects: Project[] = [
   },
 
 
-  {
-    title: "Nextriad Soutions AI",
-    description: "Developed an AI-powered solution at Nextriad Solutions to enhance automation and decision-making efficiency.",
-    image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1739945478/Screenshot_2025-02-19_060300_ct4atr.png",
-    images: [
-      "https://res.cloudinary.com/dhw6yweku/image/upload/v1739945478/Screenshot_2025-02-19_060300_ct4atr.png",
-      "https://res.cloudinary.com/dhw6yweku/image/upload/v1755019169/navewaxiz3tlcuv7fakn.png",
-      "https://res.cloudinary.com/dhw6yweku/image/upload/v1755019201/zliesext91s9kroefjah.png"
-    ],
-    technologies: ["React", "JavaScript", "CSS3", "Responsive Design"],
-    features: ["Mobile Friendly", "Fast Loading", "Modern UI", "User Authentication"],
-    demoLink: "https://ai.nextriadsolutions.in/",
-    githubLink: "https://github.com/yourusername/project2"
-  },
 
   {
     title: "RazorPay Gateway",
