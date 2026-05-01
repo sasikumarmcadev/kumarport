@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Lenis from '@studio-freight/lenis';
 import { ThemeProvider } from 'next-themes';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import ProjectsContainer from './components/ProjectsContainer';
 import ContactForm from './components/ContactForm';
 import Footer from './components/Footer';
@@ -13,7 +14,9 @@ import Navbar from './components/Navbar';
 import Homebar from './components/Home';
 import TimelineDemo from './components/About';
 import AboutMe from './Aboutme';
-// Components and Interfaces
+import Cursor from './components/Cursor';
+
+// Interfaces
 interface Project {
   title: string;
   description: string;
@@ -142,15 +145,8 @@ const projects: Project[] = [
       "https://res.cloudinary.com/dhw6yweku/image/upload/v1769163965/Screenshot_2026-01-23_155040_nvay3q.png",
       "https://res.cloudinary.com/dhw6yweku/image/upload/v1769163965/Screenshot_2026-01-23_155150_t0zwum.png",
       "https://res.cloudinary.com/dhw6yweku/image/upload/v1769163965/Screenshot_2026-01-23_155205_i5espy.png"
-      // Add more screenshots here
     ],
-    technologies: [
-      "React.js",
-      "CSS3",
-      "Responsive Web Design",
-      "Firebase Authentication & Database"
-    ],
-
+    technologies: ["React.js", "CSS3", "Responsive Web Design", "Firebase Authentication & Database"],
     features: [
       "Mobile-Friendly Exam Interface",
       "Admin Dashboard for Exam Management",
@@ -171,16 +167,12 @@ const projects: Project[] = [
       "https://res.cloudinary.com/dhw6yweku/image/upload/v1754975534/Screenshot_2025-08-12_103915_gfynhm.png",
       "https://res.cloudinary.com/dhw6yweku/image/upload/v1754975535/Screenshot_2025-08-12_104024_fufhgt.png",
       "https://res.cloudinary.com/dhw6yweku/image/upload/v1754975535/Screenshot_2025-08-12_103943_ikyp6u.png"
-      // Add more screenshots here
     ],
     technologies: ["React", "CSS3", "Responsive Design", "Firebase"],
     features: ["Mobile Friendly", "Admin Dashboard", "PDF Download for Customers", "Product Categories", "Modern UI", "User Authentication"],
     demoLink: "https://vinayagacrackers.vercel.app/",
     githubLink: "https://github.com/yourusername/project2"
   },
-
-
-
   {
     title: "RazorPay Gateway",
     description: "This project showcases a payment gateway integration using the Razorpay method, enabling smooth online transactions. It supports multiple payment options including UPI, credit cards, and debit cards for user convenience. With a secure and reliable checkout flow, it ensures fast and seamless payment experiences.",
@@ -189,15 +181,12 @@ const projects: Project[] = [
       "https://res.cloudinary.com/dhw6yweku/image/upload/v1755753053/vg6voi2umdwke1r4mk9h.png",
       "https://res.cloudinary.com/dhw6yweku/image/upload/v1755753029/xon7nrucpwqwdnndze6a.png",
       "https://res.cloudinary.com/dhw6yweku/image/upload/v1755753227/fg53nh3umtewszlmjduu.png"
-
     ],
     technologies: ["React", "TailwindCss"],
     features: ["RazerPay", "Payment Gateway Intergration"],
     demoLink: "https://razorpaymentgateway.vercel.app/",
     githubLink: "https://github.com/yourusername/project2"
   },
-
-
   {
     title: "Translator app",
     description: "Developed a real-time Translator App using React Native and Groq Cloud for ultra-fast AI model inference. Supports instant translation between multiple languages with a clean, mobile-friendly UI.Integrated speech input and output for seamless voice-based communication.",
@@ -211,8 +200,6 @@ const projects: Project[] = [
     demoLink: "https://translator.sasikumar.in/",
     githubLink: "https://github.com/yourusername/project2"
   },
-
-
   {
     title: "Sona Lacehouse",
     description: "Sona lacehouse online store built with React ",
@@ -220,7 +207,6 @@ const projects: Project[] = [
     images: [
       "https://res.cloudinary.com/dhw6yweku/image/upload/v1735041282/Project_1_c2b3oe.png",
       "https://res.cloudinary.com/dhw6yweku/image/upload/v1755064881/q3skwfexyds2hkz6lafo.png"
-
     ],
     technologies: ["React ", "TailwindCss"],
     features: ["Pdf view", "Googele Map"],
@@ -229,7 +215,81 @@ const projects: Project[] = [
   }
 ];
 
-import Cursor from './components/Cursor';
+// Layout Component
+const Layout: React.FC<{ children: React.ReactNode; onProjectSelect: (p: Project | null) => void }> = ({ children, onProjectSelect }) => {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return (
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
+      <Cursor />
+      <Navbar />
+      {children}
+      <Footer />
+      <ScrollToTop />
+    </div>
+  );
+};
+
+// Pages
+const HomePage: React.FC<{ onProjectSelect: (p: Project | null) => void }> = ({ onProjectSelect }) => (
+  <>
+    <Homebar />
+    <TechScroll />
+    <AboutMe />
+    <SkillCard />
+    <TimelineDemo />
+    <section id="projects" className="py-16 lg:px-10">
+      <div className="container mx-auto px-6">
+        <AnimatedSection direction="up">
+          <h2 className="text-3xl font-bold text-center text-gray-800 dark:text-white mb-12">Projects</h2>
+          <ProjectsContainer projects={projects} onProjectSelect={onProjectSelect} />
+        </AnimatedSection>
+      </div>
+    </section>
+    <section id="contact" className="py-16 bg-gray-100 dark:bg-gray-800">
+      <div className="container mx-auto px-6">
+        <AnimatedSection direction="up">
+          <h2 className="text-3xl font-bold text-center text-gray-800 dark:text-white mb-12">Contact Me</h2>
+          <ContactForm />
+        </AnimatedSection>
+      </div>
+    </section>
+  </>
+);
+
+const AboutPage: React.FC = () => (
+  <div className="pt-24 pb-16">
+    <AboutMe />
+    <SkillCard />
+    <TimelineDemo />
+  </div>
+);
+
+const ProjectsPage: React.FC<{ onProjectSelect: (p: Project | null) => void }> = ({ onProjectSelect }) => (
+  <div className="pt-24 pb-16 lg:px-10">
+    <div className="container mx-auto px-6">
+      <AnimatedSection direction="up">
+        <h2 className="text-4xl font-bold text-center text-gray-800 dark:text-white mb-16">My Projects</h2>
+        <ProjectsContainer projects={projects} onProjectSelect={onProjectSelect} />
+      </AnimatedSection>
+    </div>
+  </div>
+);
+
+const ContactPage: React.FC = () => (
+  <div className="pt-24 pb-16 bg-gray-100 dark:bg-gray-800">
+    <div className="container mx-auto px-6">
+      <AnimatedSection direction="up">
+        <h2 className="text-4xl font-bold text-center text-gray-800 dark:text-white mb-16">Get In Touch</h2>
+        <ContactForm />
+      </AnimatedSection>
+    </div>
+  </div>
+);
 
 const AppContent: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
@@ -247,12 +307,10 @@ const AppContent: React.FC = () => {
     } as any);
 
     let rafId: number;
-
     function raf(time: number) {
       lenis.raf(time);
       rafId = requestAnimationFrame(raf);
     }
-
     rafId = requestAnimationFrame(raf);
 
     return () => {
@@ -262,42 +320,15 @@ const AppContent: React.FC = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
-      <Cursor />
-      <Navbar />
-
-      <Homebar />
-      <TechScroll />
-
-      <AboutMe />
-      <SkillCard />
-      <TimelineDemo />
-
-      {/* Projects Section */}
-      <section id="projects" className="py-16 lg:px-10">
-        <div className="container mx-auto px-6">
-          <AnimatedSection direction="up">
-            <h2 className="text-3xl font-bold text-center text-gray-800 dark:text-white mb-12">Projects</h2>
-            <ProjectsContainer
-              projects={projects}
-              onProjectSelect={setSelectedProject}
-            />
-          </AnimatedSection>
-        </div>
-      </section>
-
-      {/* Contact Section */}
-      <section id="contact" className="py-16 bg-gray-100 dark:bg-gray-800">
-        <div className="container mx-auto px-6">
-          <AnimatedSection direction="up">
-            <h2 className="text-3xl font-bold text-center text-gray-800 dark:text-white mb-12">Contact Me</h2>
-            <ContactForm />
-          </AnimatedSection>
-        </div>
-      </section>
-
-      <Footer />
-      <ScrollToTop />
+    <Router>
+      <Layout onProjectSelect={setSelectedProject}>
+        <Routes>
+          <Route path="/" element={<HomePage onProjectSelect={setSelectedProject} />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/projects" element={<ProjectsPage onProjectSelect={setSelectedProject} />} />
+          <Route path="/contact" element={<ContactPage />} />
+        </Routes>
+      </Layout>
 
       {/* Project Modal */}
       {selectedProject && (
@@ -306,7 +337,7 @@ const AppContent: React.FC = () => {
           onClose={() => setSelectedProject(null)}
         />
       )}
-    </div>
+    </Router>
   );
 };
 

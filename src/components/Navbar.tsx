@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { useState, useEffect, useRef } from "react";
 import { Sun, Moon, Menu, X } from "lucide-react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import DecryptedText from "../components/ui/DecryptedText";
 
 const FloatingNavbar = () => {
@@ -10,29 +11,26 @@ const FloatingNavbar = () => {
   const [activeSection, setActiveSection] = useState("home");
   const [isScrolled, setIsScrolled] = useState(false);
   const observerRef = useRef<IntersectionObserver | null>(null);
+  const location = useLocation();
+  const navigate = useNavigate();
 
   const navItems = [
-    { name: "Home", id: "home" },
-    { name: "About", id: "about" },
-    { name: "Projects", id: "projects" },
-    { name: "Contact", id: "contact" },
+    { name: "Home", id: "home", path: "/" },
+    { name: "About", id: "about", path: "/about" },
+    { name: "Projects", id: "projects", path: "/projects" },
+    { name: "Contact", id: "contact", path: "/contact" },
   ];
 
   useEffect(() => {
     setMounted(true);
 
-    // Initialize theme from localStorage or system preference
     const savedTheme = localStorage.getItem("theme");
-    const systemTheme = window.matchMedia("(prefers-color-scheme: dark)")
-      .matches
-      ? "dark"
-      : "light";
+    const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     const initialTheme = savedTheme || systemTheme;
 
     setTheme(initialTheme);
     document.documentElement.classList.toggle("dark", initialTheme === "dark");
 
-    // Handle scroll for floating effect
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
     };
@@ -41,11 +39,25 @@ const FloatingNavbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-      setActiveSection(id);
+  useEffect(() => {
+    // Set active section based on current path
+    const currentItem = navItems.find(item => item.path === location.pathname);
+    if (currentItem) {
+      setActiveSection(currentItem.id);
+    }
+  }, [location.pathname]);
+
+  const handleNavClick = (id: string, path: string) => {
+    if (location.pathname === "/" && id !== "home") {
+      const element = document.getElementById(id);
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" });
+        setActiveSection(id);
+      } else {
+        navigate(path);
+      }
+    } else {
+      navigate(path);
     }
     setIsOpen(false);
   };
@@ -58,6 +70,8 @@ const FloatingNavbar = () => {
   };
 
   useEffect(() => {
+    if (location.pathname !== "/") return;
+
     const observerOptions = {
       root: null,
       rootMargin: "0px",
@@ -89,7 +103,7 @@ const FloatingNavbar = () => {
         });
       }
     };
-  }, []);
+  }, [location.pathname]);
 
   if (!mounted) return null;
 
@@ -104,14 +118,14 @@ const FloatingNavbar = () => {
         <div className="py-3 sm:py-4">
           <div className="flex justify-between items-center">
             {/* Logo */}
-            <div className="flex-shrink-0">
+            <Link to="/" className="flex-shrink-0" onClick={() => handleNavClick("home", "/")}>
               <DecryptedText
                 text="Sasi."
                 className="font-poppins text-2xl sm:text-4 font-semibold"
                 animateOn="view"
                 revealDirection="center"
               />
-            </div>
+            </Link>
 
             {/* Desktop Navigation */}
             <div className="hidden lg:flex items-center gap-1 xl:gap-2">
@@ -123,48 +137,12 @@ const FloatingNavbar = () => {
                   <motion.button
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.95 }}
-                    onClick={() => scrollToSection(item.id)}
+                    onClick={() => handleNavClick(item.id, item.path)}
                     className={`px-4 py-2 rounded-xl text-sm font-medium relative z-10 ${activeSection === item.id
                       ? "text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30"
                       : "text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400"
                       }`}
-                    onMouseMove={(e) => {
-                      if (activeSection !== item.id) {
-                        const rect = e.currentTarget.getBoundingClientRect();
-                        const x = e.clientX - rect.left;
-                        const y = e.clientY - rect.top;
-                        e.currentTarget.style.setProperty(
-                          "--mouse-x",
-                          `${x}px`
-                        );
-                        e.currentTarget.style.setProperty(
-                          "--mouse-y",
-                          `${y}px`
-                        );
-                      }
-                    }}
-                    onMouseLeave={(e) => {
-                      if (activeSection !== item.id) {
-                        e.currentTarget.style.setProperty("--mouse-x", "50%");
-                        e.currentTarget.style.setProperty("--mouse-y", "50%");
-                      }
-                    }}
-                    style={
-                      {
-                        "--mouse-x": "50%",
-                        "--mouse-y": "50%",
-                      } as React.CSSProperties
-                    }
                   >
-                    {activeSection !== item.id && (
-                      <div
-                        className="absolute inset-0 opacity-0 hover:opacity-100 transition-opacity duration-300 ease-out pointer-events-none"
-                        style={{
-                          background: `radial-gradient(100px circle at var(--mouse-x) var(--mouse-y), rgba(59, 130, 246, 0.15), rgba(59, 130, 246, 0.08) 40%, transparent 70%)`,
-                          borderRadius: "inherit",
-                        }}
-                      />
-                    )}
                     <span className="relative z-10">{item.name}</span>
                   </motion.button>
                 </div>
@@ -185,7 +163,6 @@ const FloatingNavbar = () => {
                 )}
               </button>
 
-              {/* Mobile menu button */}
               <button
                 onClick={() => setIsOpen(!isOpen)}
                 className="lg:hidden p-2 sm:p-2.5 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-xl transition-all duration-200"
@@ -212,48 +189,12 @@ const FloatingNavbar = () => {
                   className="relative overflow-hidden rounded-xl"
                 >
                   <button
-                    onClick={() => scrollToSection(item.id)}
+                    onClick={() => handleNavClick(item.id, item.path)}
                     className={`block w-full text-left py-3 px-4 text-sm font-medium rounded-xl transition-all duration-200 relative z-10 ${activeSection === item.id
                       ? "bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400"
                       : "text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400"
                       }`}
-                    onMouseMove={(e) => {
-                      if (activeSection !== item.id) {
-                        const rect = e.currentTarget.getBoundingClientRect();
-                        const x = e.clientX - rect.left;
-                        const y = e.clientY - rect.top;
-                        e.currentTarget.style.setProperty(
-                          "--mouse-x",
-                          `${x}px`
-                        );
-                        e.currentTarget.style.setProperty(
-                          "--mouse-y",
-                          `${y}px`
-                        );
-                      }
-                    }}
-                    onMouseLeave={(e) => {
-                      if (activeSection !== item.id) {
-                        e.currentTarget.style.setProperty("--mouse-x", "50%");
-                        e.currentTarget.style.setProperty("--mouse-y", "50%");
-                      }
-                    }}
-                    style={
-                      {
-                        "--mouse-x": "50%",
-                        "--mouse-y": "50%",
-                      } as React.CSSProperties
-                    }
                   >
-                    {activeSection !== item.id && (
-                      <div
-                        className="absolute inset-0 opacity-0 hover:opacity-100 transition-opacity duration-300 ease-out pointer-events-none"
-                        style={{
-                          background: `radial-gradient(120px circle at var(--mouse-x) var(--mouse-y), rgba(59, 130, 246, 0.12), rgba(59, 130, 246, 0.06) 40%, transparent 70%)`,
-                          borderRadius: "inherit",
-                        }}
-                      />
-                    )}
                     <span className="relative z-10">{item.name}</span>
                   </button>
                 </div>
