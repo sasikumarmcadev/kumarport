@@ -28,6 +28,29 @@ interface Project {
 // Data
 const projects: Project[] = [
   {
+    title: "MMA Chit Funds Management System",
+    description: "A modern full-stack platform designed to streamline chit fund operations with high performance and scalability. It enables efficient management of members, collections, and financial transactions while providing real-time analytics dashboards with role-based access. The system integrates automated reminders and WhatsApp notifications for seamless communication.",
+    image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1777640502/Screenshot_2026-04-13_190944_f8prdv.png",
+    images: [
+      "https://res.cloudinary.com/dhw6yweku/image/upload/v1777640502/Screenshot_2026-04-13_190944_f8prdv.png",
+      "https://res.cloudinary.com/dhw6yweku/image/upload/v1777640502/Screenshot_2026-04-13_190809_a8n3du.png",
+      "https://res.cloudinary.com/dhw6yweku/image/upload/v1777640502/Screenshot_2026-04-13_190932_wlzb0g.png",
+      "https://res.cloudinary.com/dhw6yweku/image/upload/v1777640502/Screenshot_2026-04-13_190841_upmfki.png",
+      "https://res.cloudinary.com/dhw6yweku/image/upload/v1777640502/Screenshot_2026-04-13_190917_hllgyr.png"
+    ],
+    technologies: ["Next.js", "React.js", "TypeScript", "AWS DynamoDB", "Redis", "MUI", "Tailwind CSS", "Recharts"],
+    features: [
+      "Real-time Analytics Dashboard",
+      "Role-based Access Control (Admin & Officer)",
+      "WhatsApp Business API Integration",
+      "Automated Payment Reminders",
+      "Member & Group Management (1L - 50L Plans)",
+      "Secure Transaction Auditing & Receipt Generation"
+    ],
+    demoLink: "#",
+    githubLink: "#"
+  },
+  {
     title: "Student Feedback Management System (SFMS)",
     description: "A full-stack web application designed to streamline the collection and analysis of student feedback for faculty. It provides secure authentication, a centralized dashboard for admins to manage institutional data, powerful analytics for academic insights, and automated PDF report generation.",
     image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1777640229/Screenshot_2026-05-01_182158_y5apq2.png",
