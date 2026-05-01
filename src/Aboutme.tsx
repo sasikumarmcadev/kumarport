@@ -105,10 +105,10 @@ const AboutMe = () => {
                 Who I am?
               </h2>
               <div className="text-lg text-gray-600 dark:text-gray-300">
-                I'm a passionate Frontend Developer with expertise in front-end
-                development, focused on creating visually appealing and functional
-                web applications. Skilled in HTML, CSS, JavaScript, and React.js, I enjoy
-                transforming ideas into engaging digital experiences.
+                I'm a passionate Full Stack Developer with expertise in building
+                comprehensive, end-to-end web applications. Skilled in the MERN stack
+                (MongoDB, Express, React, Node.js), I enjoy transforming complex 
+                ideas into engaging digital experiences.
               </div>
               
               <div 

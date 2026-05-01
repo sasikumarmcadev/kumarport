@@ -124,7 +124,7 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
         </div>
 
         {/* Content */}
-        <div className="max-h-[calc(90vh-120px)] overflow-y-auto">
+        <div className="max-h-[calc(90vh-120px)] overflow-y-auto" data-lenis-prevent>
           {/* Image Slider */}
           <div className="relative bg-gray-100 dark:bg-gray-800">
             <div className="relative h-48 sm:h-56 md:h-64 overflow-hidden">
