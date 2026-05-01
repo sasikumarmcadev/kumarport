@@ -47,7 +47,7 @@ const projects: Project[] = [
       "OCR & PDF Parsing for Document Automation",
       "Export to PDF, DOCX, and PPTX"
     ],
-    demoLink: "#",
+    demoLink: "https://decimindai.sasikumar.in/",
     githubLink: "#"
   },
   {
