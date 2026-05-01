@@ -28,6 +28,29 @@ interface Project {
 // Data
 const projects: Project[] = [
   {
+    title: "Theadora Media",
+    description: "A premium digital agency portfolio website built with a modern dark glassmorphism design. It delivers a cinematic browsing experience through smooth animations, fluid scrolling interactions, and high-performance visual effects. The platform showcases services and brand identity with a seamless experience across all devices.",
+    image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1777641660/Screenshot_2026-05-01_184851_ngvhqk.png",
+    images: [
+      "https://res.cloudinary.com/dhw6yweku/image/upload/v1777641660/Screenshot_2026-05-01_184851_ngvhqk.png",
+      "https://res.cloudinary.com/dhw6yweku/image/upload/v1777641659/Screenshot_2026-05-01_184838_vqe1x6.png",
+      "https://res.cloudinary.com/dhw6yweku/image/upload/v1777641545/Screenshot_2026-05-01_184809_wwjhin.png",
+      "https://res.cloudinary.com/dhw6yweku/image/upload/v1777641659/Screenshot_2026-05-01_184828_pdh563.png",
+      "https://res.cloudinary.com/dhw6yweku/image/upload/v1777641544/Screenshot_2026-05-01_184756_cp23tl.png"
+    ],
+    technologies: ["React.js", "TypeScript", "Framer Motion", "GSAP", "Three.js", "Lenis", "Tailwind CSS"],
+    features: [
+      "Cinematic UI Experience",
+      "Smooth Animations (Framer Motion & GSAP)",
+      "Fluid Scrolling with Lenis",
+      "Dark Glassmorphism Design",
+      "Interactive WebGL Visuals",
+      "Optimized Responsive Layouts"
+    ],
+    demoLink: "https://adoradigitalmarketing.vercel.app/",
+    githubLink: "https://github.com/yourusername/project2"
+  },
+  {
     title: "DeciMindAI",
     description: "An AI-powered academic productivity platform that transforms prompts into structured learning materials and professional documents. It generates comprehensive academic answers, presentations, and reports using advanced AI workflows. The system features a PPT generator, intelligent reasoning mode, and multimodal OCR support for complete study management.",
     image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1777641207/Screenshot_2026-05-01_184249_oeoyjm.png",
@@ -156,22 +179,6 @@ const projects: Project[] = [
     githubLink: "https://github.com/yourusername/project2"
   },
 
-
-  {
-    title: "Adora Digital marketing",
-    description: "Adora Digital Marketing – A responsive digital marketing agency website built with React and Tailwind CSS, featuring Firebase-powered contact form integration for seamless client communication",
-    image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1745216653/Screenshot_2025-04-21_112217_qhpb9l.png",
-    images: [
-      "https://res.cloudinary.com/dhw6yweku/image/upload/v1745216653/Screenshot_2025-04-21_112217_qhpb9l.png",
-      "https://res.cloudinary.com/dhw6yweku/image/upload/v1755063902/eji4nubpploeyeg1gdmv.png",
-      "https://res.cloudinary.com/dhw6yweku/image/upload/v1755063956/bx61fc9rggppap2zrjgw.png"
-      // Add more screenshots here
-    ],
-    technologies: ["React", "CSS3", "Responsive Design", "Firebase"],
-    features: ["Mobile Friendly", "Firebase-Powered Contact Form", "Fast Performance", "Interactive Work Carousel", "video Playback"],
-    demoLink: "https://adoradigitalmarketing.vercel.app/",
-    githubLink: "https://github.com/yourusername/project2"
-  },
 
   {
     title: "Nextriad Soutions AI",
