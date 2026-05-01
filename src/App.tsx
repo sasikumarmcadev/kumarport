@@ -28,6 +28,28 @@ interface Project {
 // Data
 const projects: Project[] = [
   {
+    title: "Student Feedback Management System (SFMS)",
+    description: "A full-stack web application designed to streamline the collection and analysis of student feedback for faculty. It provides secure authentication, a centralized dashboard for admins to manage institutional data, powerful analytics for academic insights, and automated PDF report generation.",
+    image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1777640229/Screenshot_2026-05-01_182158_y5apq2.png",
+    images: [
+      "https://res.cloudinary.com/dhw6yweku/image/upload/v1777640229/Screenshot_2026-05-01_182158_y5apq2.png",
+      "https://res.cloudinary.com/dhw6yweku/image/upload/v1777640229/Screenshot_2026-05-01_182217_nfk5zt.png",
+      "https://res.cloudinary.com/dhw6yweku/image/upload/v1777640228/Screenshot_2026-05-01_182256_yiycac.png",
+      "https://res.cloudinary.com/dhw6yweku/image/upload/v1777640228/Screenshot_2026-05-01_182305_nvp0e1.png"
+    ],
+    technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "Tailwind CSS", "JWT", "html2pdf.js"],
+    features: [
+      "Role-based Authentication (Admin & Student)",
+      "Structured Faculty Feedback Submission",
+      "Centralized Management Dashboard",
+      "Powerful Analytics with Filtering",
+      "High-quality PDF Report Generation",
+      "Secure API with Rate Limiting"
+    ],
+    demoLink: "#",
+    githubLink: "#"
+  },
+  {
     title: "Kailash Cottons",
     description: "An elegant e-commerce platform for premium cotton sarees, featuring a mobile-first design, interactive Instagram video feeds, and seamless store location integration. Developed to provide a premium online shopping experience for traditional saree enthusiasts.",
     image: "https://res.cloudinary.com/dhw6yweku/image/upload/v1771938909/Screenshot_2026-01-31_204802_t1v3xy.png",
